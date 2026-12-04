@@ -1,25 +1,31 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { Button } from './button';
+import type { ButtonVariants } from './buttonVariants';
 
-const meta: Meta<Button> = {
+type ButtonStoryArgs = {
+  variant: NonNullable<ButtonVariants['variant']>;
+  size: NonNullable<ButtonVariants['size']>;
+  disabled: boolean;
+};
+
+const meta: Meta<ButtonStoryArgs> = {
   title: 'Harvest/Button',
   component: Button,
   tags: ['autodocs'],
   argTypes: {
-    classes: { table: { disable: true } },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     disabled: { control: 'boolean' },
   },
   args: { variant: 'primary', size: 'md', disabled: false },
-  render: (args) => ({
-    props: args,
-    template: `<hv-button [variant]="variant" [size]="size" [disabled]="disabled">Harvest now</hv-button>`,
+  render: ({ variant, size, disabled }) => ({
+    props: { data: { variant, size, disabled } },
+    template: `<button hvButton [data]="data">Harvest now</button>`,
   }),
 };
 export default meta;
 
-type Story = StoryObj<Button>;
+type Story = StoryObj<ButtonStoryArgs>;
 
 export const Primary: Story = {};
 
@@ -33,9 +39,15 @@ export const Sizes: Story = {
   render: () => ({
     template: `
       <div class="flex items-center gap-3">
-        <hv-button size="sm">Small</hv-button>
-        <hv-button size="md">Medium</hv-button>
-        <hv-button size="lg">Large</hv-button>
+        <button hvButton [data]="{ size: 'sm' }">Small</button>
+        <button hvButton [data]="{ size: 'md' }">Medium</button>
+        <button hvButton [data]="{ size: 'lg' }">Large</button>
       </div>`,
+  }),
+};
+
+export const AsLink: Story = {
+  render: () => ({
+    template: `<a hvButton [data]="{ variant: 'secondary' }" href="#">An anchor, styled as a button</a>`,
   }),
 };

@@ -1,5 +1,3 @@
-@import "tailwindcss";
-@import "../src/theme.css";
-
-/* Tailwind only emits classes it can see, so point it at the library source. */
-@source "../src";
+@import 'tailwindcss';
+@import '../src/theme.css';
+@source '../src';

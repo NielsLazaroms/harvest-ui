@@ -1,23 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { Badge } from './badge';
+import type { BadgeVariants } from './badgeVariants';
 
-const meta: Meta<Badge> = {
+type BadgeStoryArgs = {
+  tone: NonNullable<BadgeVariants['tone']>;
+};
+
+const meta: Meta<BadgeStoryArgs> = {
   title: 'Harvest/Badge',
   component: Badge,
   tags: ['autodocs'],
   argTypes: {
-    classes: { table: { disable: true } },
     tone: { control: 'inline-radio', options: ['primary', 'neutral'] },
   },
   args: { tone: 'primary' },
-  render: (args) => ({
-    props: args,
-    template: `<hv-badge [tone]="tone">In season</hv-badge>`,
+  render: ({ tone }) => ({
+    props: { data: { tone } },
+    template: `<span hvBadge [data]="data">In season</span>`,
   }),
 };
 export default meta;
 
-type Story = StoryObj<Badge>;
+type Story = StoryObj<BadgeStoryArgs>;
 
 export const Primary: Story = {};
 

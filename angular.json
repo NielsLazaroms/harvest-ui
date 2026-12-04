@@ -22,6 +22,9 @@
                 "glob": "theme.css",
                 "output": "."
               }
+            ],
+            "allowedNonPeerDependencies": [
+              "tailwind-variants"
             ]
           },
           "configurations": {

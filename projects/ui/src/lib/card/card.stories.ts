@@ -1,6 +1,6 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
-import { Badge } from './badge';
-import { Button } from './button';
+import { Badge } from '../badge';
+import { Button } from '../button';
 import { Card } from './card';
 
 const meta: Meta<Card> = {
@@ -14,9 +14,9 @@ const meta: Meta<Card> = {
     template: `
       <div class="max-w-sm">
         <hv-card [heading]="heading">
-          <hv-badge cardAside tone="neutral">October</hv-badge>
+          <span hvBadge cardAside [data]="{ tone: 'neutral' }">October</span>
           Dense, sweet and keeps all winter. Harvested from the south field.
-          <hv-button cardFooter size="sm" variant="ghost">Read more</hv-button>
+          <button cardFooter hvButton [data]="{ size: 'sm', variant: 'ghost' }">Read more</button>
         </hv-card>
       </div>`,
   }),

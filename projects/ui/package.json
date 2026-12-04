@@ -6,6 +6,9 @@
     "@angular/core": "^22.3.0",
     "tailwindcss": "^4.0.0"
   },
+  "dependencies": {
+    "tailwind-variants": "^4.1.0"
+  },
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts",

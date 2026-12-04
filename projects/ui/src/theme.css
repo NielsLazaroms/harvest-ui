@@ -1,5 +1,3 @@
-/* Harvest design tokens. The single source of truth for the look of @harvest/ui.
-   Every consumer imports this file, so changing a value here restyles them all. */
 @theme {
   --color-primary: oklch(0.62 0.17 145);
   --color-primary-foreground: white;
