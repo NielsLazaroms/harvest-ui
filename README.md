@@ -1,59 +1,50 @@
-# HarvestUi
+# harvest-ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+The Harvest component library: `@harvest/ui`, an Angular library styled with
+Tailwind v4 and documented in Storybook.
 
-## Development server
+The library ships **no compiled CSS**. It ships components and one file of
+design tokens (`projects/ui/src/theme.css`). Each consumer runs Tailwind itself
+and imports those tokens, so changing one token restyles every consumer.
 
-To start a local development server, run:
+## Layout
 
-```bash
-ng serve
-```
+| Path                            | What it is                                                             |
+| ------------------------------- | ---------------------------------------------------------------------- |
+| `projects/ui/src/theme.css`     | The design tokens. The single source of truth for the look.            |
+| `projects/ui/src/lib/`          | The components (`Button`, `Card`, `Badge`, `Input`) and their stories. |
+| `projects/ui/src/public-api.ts` | The public surface of the package.                                     |
+| `projects/ui/.storybook/`       | Storybook config. `tailwind.css` pulls in Tailwind and the tokens.     |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Commands
 
 ```bash
-ng generate --help
+npm run storybook        # Storybook on :6006
+npm run build-storybook  # static build into storybook-static/
+npx ng build ui          # builds dist/ui, an installable package
+npx ng build ui --watch --configuration development
 ```
 
-## Building
+## House rules
 
-To build the project run:
+- `@angular/core`, `@angular/common` and `tailwindcss` stay in
+  `peerDependencies`. Put them in `dependencies` and a consumer loads two copies
+  of Angular (`NG0203`).
+- Write Tailwind classes out in full. Tailwind cannot see a class built at
+  runtime, so `'bg-' + variant` never reaches the stylesheet.
+- Use token classes (`bg-primary`, `rounded-card`), never raw colours.
+- Every public component is exported from `public-api.ts`.
+- `theme.css` reaches `dist/ui/theme.css` through the `assets` entry in
+  `angular.json`, and is reachable as `@harvest/ui/theme.css` through the
+  `exports` map in `projects/ui/package.json`. Both are needed.
 
-```bash
-ng build
-```
+## Publishing
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Not set up. The website installs the library from `dist/ui` over the filesystem.
 
-## Running unit tests
+## Known sharp edge
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+When a consumer runs `ng serve` against a `file:` link to `dist/ui`, start this
+watch **first**. Starting it under a running `ng serve` rewrites `dist/ui`
+beneath the consumer and leaves it stuck on `NG1010: Unknown reference` until a
+file on the consumer side is saved. See `harvest-site/README.md`.
