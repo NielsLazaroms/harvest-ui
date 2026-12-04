@@ -2,7 +2,7 @@ import { tv, type VariantProps } from 'tailwind-variants';
 
 export const buttonVariants = tv({
   base:
-    'inline-flex items-center justify-center gap-2 rounded-card font-sans font-medium ' +
+    'inline-flex items-center justify-center gap-2 rounded-button font-sans font-medium ' +
     'cursor-pointer transition-colors ' +
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
 
