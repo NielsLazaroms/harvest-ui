@@ -43,14 +43,32 @@ unhandled error, so read the exit code, not the summary.
   `angular.json`, and is reachable as `@harvest/ui/theme.css` through the
   `exports` map in `projects/ui/package.json`. Both are needed.
 
+## The dark theme
+
+`theme.css` carries a second set of values for the same token names under
+`.dark`. Put the class on the root element and everything follows:
+
+```ts
+document.documentElement.classList.toggle('dark', wantsDark);
+```
+
+No component takes a theme input and none needs changing, because every one of
+them styles itself with `bg-muted` and friends rather than a colour. A raw
+colour that slipped past review is exactly what stays light, which makes the
+switch a cheap audit as well as a feature.
+
+The `dark:` variant is rebound to the class rather than to
+`prefers-color-scheme`, so `dark:` utilities in a consumer follow the same
+switch. Components should not need it.
+
 ## Publishing
 
 Not set up. The website installs the library from `dist/ui` over the filesystem.
 
 ## Overriding a component's classes
 
-Button and Badge take a `class` like any element, and a utility that clashes
-with one of their own wins:
+Every component takes a `class` like any element, and a utility that clashes
+with one of its own wins:
 
 ```html
 <button hvButton class="bg-amber-300">Eigen kleur</button>

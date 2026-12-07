@@ -62,6 +62,24 @@ describe('Avatar', () => {
     expect(avatar.textContent?.trim()).toBe('NL');
   });
 
+  it('tries again when the src changes after a failure', () => {
+    const { fixture, avatar } = setup('broken.jpg', 'Niels Lazaroms');
+    avatar.querySelector('img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(avatar.querySelector('img')).toBeNull();
+
+    fixture.componentInstance.src.set('portrait.jpg');
+    fixture.detectChanges();
+
+    expect(avatar.querySelector('img')?.getAttribute('src')).toBe('portrait.jpg');
+  });
+
+  it('claims no role when it has nothing to announce', () => {
+    const { avatar } = setup('', '');
+    expect(avatar.getAttribute('role')).toBeNull();
+    expect(avatar.getAttribute('aria-label')).toBeNull();
+  });
+
   it('carries the circle radius by default and the card radius when square', () => {
     expect(setup().avatar.className).toContain('rounded-button');
 

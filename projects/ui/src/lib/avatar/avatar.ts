@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, linkedSignal } from '@angular/core';
 import type { AvatarShape, AvatarSize } from './avatarTypes';
 import { avatarVariants } from './avatarVariants';
 
@@ -8,8 +8,8 @@ import { avatarVariants } from './avatarVariants';
   templateUrl: './avatar.html',
   host: {
     '[class]': 'hostClasses()',
-    '[attr.role]': 'showImage() ? null : "img"',
-    '[attr.aria-label]': 'showImage() ? null : name() || null',
+    '[attr.role]': 'labelsItself() ? "img" : null',
+    '[attr.aria-label]': 'labelsItself() ? name() : null',
   },
 })
 export class Avatar {
@@ -28,10 +28,20 @@ export class Avatar {
   /** Your own classes. A utility that clashes with one of the avatar's own wins. */
   readonly userClass = input('', { alias: 'class' });
 
-  /** A broken `src` is the common case, not an edge case: fall back rather than show nothing. */
-  protected readonly imageFailed = signal(false);
+  /**
+   * A broken `src` is the common case, not an edge case: fall back rather than
+   * show nothing. Linked to `src` so a new picture is tried again instead of
+   * inheriting the last one's failure.
+   */
+  protected readonly imageFailed = linkedSignal({
+    source: this.src,
+    computation: () => false,
+  });
 
   protected readonly showImage = computed(() => !!this.src() && !this.imageFailed());
+
+  /** Only claim to be an image once there is a name to announce; an empty label is worse than none. */
+  protected readonly labelsItself = computed(() => !this.showImage() && !!this.name());
 
   /** First letters of the first and last word, so "Niels Lazaroms" gives NL. */
   protected readonly initials = computed(() => {
