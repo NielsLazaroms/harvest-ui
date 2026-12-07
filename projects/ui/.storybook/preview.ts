@@ -6,15 +6,35 @@ import { harvestTheme } from './theme';
 
 export default definePreview({
   addons: [addonDocs()],
-  parameters: {
-    docs: { theme: harvestTheme },
-    backgrounds: {
-      options: {
-        canvas: { name: 'Canvas', value: '#fffbf5' },
-        surface: { name: 'Surface', value: '#ffffff' },
-        forest: { name: 'Forest', value: '#174424' },
+
+  globalTypes: {
+    theme: {
+      description: 'Which Harvest theme the tokens resolve to',
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: [
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark', title: 'Dark', icon: 'moon' },
+        ],
+        dynamicTitle: true,
       },
     },
+  },
+
+  initialGlobals: { theme: 'light' },
+
+  /* No component takes a theme input, so there is nothing to pass down: the
+     class on <html> changes what the tokens resolve to and every story follows. */
+  decorators: [
+    (story, context) => {
+      document.documentElement.classList.toggle('dark', context.globals['theme'] === 'dark');
+      return story();
+    },
+  ],
+
+  parameters: {
+    docs: { theme: harvestTheme },
     controls: {
       matchers: {
         color: /(background|color)$/i,
