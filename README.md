@@ -78,9 +78,13 @@ with one of its own wins:
 order Tailwind happens to write its rules in. Non-conflicting classes (`mt-4`)
 are simply kept.
 
-Most components style their own host element, so the class lands there. `Card`
-styles an inner `<article>` and merges onto that instead; the effect is the
-same, but a layout utility meant for the outer element is not where you expect.
+Five of the six style their own host element, so the class lands there and
+merges there. `Card` styles an inner `<article>`, and that costs something
+worth knowing: a bound `[class]` reaches only the article, while a static
+`class="p-8"` is kept on the `hv-card` host _as well_, because Angular leaves
+the literal attribute in place and hands it to the input. Spacing written that
+way is applied twice, once outside the border and once inside. Bind it, or put
+layout on a wrapper.
 
 This runs through `tailwind-variants`, which merges on its own for standard
 scales. Our radius scale is named rather than numeric, so `rounded-button` and

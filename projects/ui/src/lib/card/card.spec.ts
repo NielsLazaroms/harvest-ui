@@ -17,6 +17,12 @@ class Host {
   readonly extra = signal('');
 }
 
+@Component({
+  imports: [Card],
+  template: `<hv-card class="rounded-none">Hoofdtekst</hv-card>`,
+})
+class StaticHost {}
+
 function setup(heading = 'Kop', extra = '') {
   const fixture = TestBed.createComponent(Host);
   fixture.componentInstance.heading.set(heading);
@@ -49,5 +55,23 @@ describe('Card', () => {
     const classes = article.className.split(/\s+/);
     expect(classes).toContain('rounded-none');
     expect(classes).not.toContain('rounded-card');
+  });
+
+  it('puts a bound class on the article and not on the host', () => {
+    const host = setup('Kop', 'rounded-none');
+    const card = host.querySelector('hv-card')!;
+    expect(card.querySelector('article')!.className).toContain('rounded-none');
+    expect(card.className.split(/\s+/)).not.toContain('rounded-none');
+  });
+
+  /* A static class is not the same as a bound one: Angular keeps the literal
+     attribute on the host as well as handing it to the input. Worth pinning,
+     because it means a spacing utility written this way applies twice. */
+  it('keeps a static class on the host as well as passing it to the article', () => {
+    const fixture = TestBed.createComponent(StaticHost);
+    fixture.detectChanges();
+    const card = fixture.nativeElement.querySelector('hv-card') as HTMLElement;
+    expect(card.querySelector('article')!.className).toContain('rounded-none');
+    expect(card.className.split(/\s+/)).toContain('rounded-none');
   });
 });
