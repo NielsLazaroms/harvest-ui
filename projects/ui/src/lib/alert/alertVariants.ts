@@ -1,6 +1,7 @@
 import { tv, type VariantProps } from 'tailwind-variants';
 
 import { tvConfig } from '../tvConfig';
+import type { AlertTone } from './alertTypes';
 
 export const alertVariants = tv(
   {
@@ -23,5 +24,13 @@ export const alertVariants = tv(
   },
   tvConfig,
 );
+
+/** The countdown bar's fill, per tone. */
+export const alertBarTone: Record<AlertTone, string> = {
+  info: 'bg-info',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
+};
 
 export type AlertVariants = VariantProps<typeof alertVariants>;
