@@ -12,7 +12,8 @@ and imports those tokens, so changing one token restyles every consumer.
 | Path                            | What it is                                                         |
 | ------------------------------- | ------------------------------------------------------------------ |
 | `projects/ui/src/theme.css`     | The design tokens. The single source of truth for the look.        |
-| `projects/ui/src/lib/`          | The components (`Button`, `Card`, `Badge`) and their stories.      |
+| `projects/ui/src/lib/`          | The components (`Button`, `Card`, `Badge`, `Alert`) and stories.   |
+| `EXERCISE.md`                   | The masterclass brief. Attendees build `Alert` themselves.         |
 | `projects/ui/src/public-api.ts` | The public surface of the package.                                 |
 | `projects/ui/.storybook/`       | Storybook config. `tailwind.css` pulls in Tailwind and the tokens. |
 
