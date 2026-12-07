@@ -1,0 +1,10 @@
+@if (showImage()) {
+  <img
+    [src]="src()"
+    [alt]="name()"
+    class="size-full object-cover"
+    (error)="imageFailed.set(true)"
+  />
+} @else {
+  <span aria-hidden="true">{{ initials() }}</span>
+}

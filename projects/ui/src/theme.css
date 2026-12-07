@@ -22,6 +22,34 @@
   --font-sans: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif;
 }
 
+/* The dark theme. Not one component changes for it: every token above is a CSS
+   variable, so redefining the values under `.dark` restyles each utility that
+   reads them. A raw colour someone slipped in stays stubbornly light, which
+   makes this a test of the token discipline as much as a feature.
+
+   The `dark:` variant is rebound to the class, because the demo flips the theme
+   on a click. Components should not need it; it is here for consumers. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-primary: #8fc39b;
+  --color-primary-foreground: #0f1f14;
+  --color-accent: #e4906f;
+  --color-accent-foreground: #2b0f06;
+
+  --color-canvas: #14130f;
+  --color-surface: #1d1c17;
+  --color-surface-foreground: #f4f1ea;
+  --color-muted: #272620;
+  --color-muted-foreground: #b8b3a7;
+  --color-border: #35332b;
+
+  --color-info: #86b3cb;
+  --color-success: #86c694;
+  --color-warning: #e3b765;
+  --color-danger: #ec8d7c;
+}
+
 /* Drives Alert's countdown bar. Lives here so consumers get it with the tokens.
    Scaling rather than resizing keeps it off the layout path. Every animation
    longhand is bound inline together: give the name from a class and the duration
