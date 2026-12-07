@@ -14,5 +14,10 @@ export class Badge {
   /** Appearance of the badge. */
   readonly data = input<Partial<BadgeTypes>>({});
 
-  protected readonly hostClasses = computed(() => badgeVariants({ tone: this.data().tone }));
+  /** Your own classes. A utility that clashes with one of the badge's own wins. */
+  readonly userClass = input('', { alias: 'class' });
+
+  protected readonly hostClasses = computed(() =>
+    badgeVariants({ tone: this.data().tone, class: this.userClass() }),
+  );
 }

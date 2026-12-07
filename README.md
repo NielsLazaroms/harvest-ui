@@ -42,6 +42,25 @@ npx ng build ui --watch --configuration development
 
 Not set up. The website installs the library from `dist/ui` over the filesystem.
 
+## Overriding a component's classes
+
+Button and Badge take a `class` like any element, and a utility that clashes
+with one of their own wins:
+
+```html
+<button hvButton class="bg-amber-300">Eigen kleur</button>
+```
+
+`bg-primary` is never emitted, so nothing is decided by specificity or by the
+order Tailwind happens to write its rules in. Non-conflicting classes (`mt-4`)
+are simply kept.
+
+This runs through `tailwind-variants`, which merges on its own for standard
+scales. Our radius scale is named rather than numeric, so `rounded-button` and
+`rounded-card` are declared in `projects/ui/src/lib/tvConfig.ts`. **Add a token
+to a group tailwind-merge already knows and you have to add it there too**, or
+overrides of that utility silently stop working.
+
 ## Known sharp edge
 
 When a consumer runs `ng serve` against a `file:` link to `dist/ui`, start this

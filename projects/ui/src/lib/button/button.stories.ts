@@ -51,3 +51,14 @@ export const AsLink: Story = {
     template: `<a hvButton [data]="{ variant: 'secondary' }" href="#">An anchor, styled as a button</a>`,
   }),
 };
+
+export const WithYourOwnClasses: Story = {
+  render: () => ({
+    template: `
+      <div class="flex items-center gap-3">
+        <button hvButton>Zoals bedoeld</button>
+        <button hvButton class="rounded-none">Eigen radius</button>
+        <button hvButton class="bg-amber-300 text-surface-foreground">Eigen kleur</button>
+      </div>`,
+  }),
+};
