@@ -21,9 +21,13 @@ and imports those tokens, so changing one token restyles every consumer.
 ```bash
 npm run storybook        # Storybook on :6006
 npm run build-storybook  # static build into storybook-static/
+npm test                 # vitest, one spec file per component
 npx ng build ui          # builds dist/ui, an installable package
 npx ng build ui --watch --configuration development
 ```
+
+`ng test` can report every test as passing and still exit non-zero on an
+unhandled error, so read the exit code, not the summary.
 
 ## House rules
 
