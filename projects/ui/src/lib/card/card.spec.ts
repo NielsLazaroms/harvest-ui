@@ -5,7 +5,7 @@ import { Card } from './card';
 @Component({
   imports: [Card],
   template: `
-    <hv-card [heading]="heading()">
+    <hv-card [heading]="heading()" [class]="extra()">
       <span cardAside>aside</span>
       Hoofdtekst
       <button cardFooter>voet</button>
@@ -14,11 +14,13 @@ import { Card } from './card';
 })
 class Host {
   readonly heading = signal('Kop');
+  readonly extra = signal('');
 }
 
-function setup(heading = 'Kop') {
+function setup(heading = 'Kop', extra = '') {
   const fixture = TestBed.createComponent(Host);
   fixture.componentInstance.heading.set(heading);
+  fixture.componentInstance.extra.set(extra);
   fixture.detectChanges();
   return fixture.nativeElement as HTMLElement;
 }
@@ -40,5 +42,12 @@ describe('Card', () => {
     const el = setup();
     expect(el.textContent).toContain('Hoofdtekst');
     expect(el.querySelector('footer button[cardFooter]')?.textContent).toBe('voet');
+  });
+
+  it('lets a consumer override the card radius on the article', () => {
+    const article = setup('Kop', 'rounded-none').querySelector('article')!;
+    const classes = article.className.split(/\s+/);
+    expect(classes).toContain('rounded-none');
+    expect(classes).not.toContain('rounded-card');
   });
 });

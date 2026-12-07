@@ -36,6 +36,22 @@ export default definePreview({
   parameters: {
     docs: { theme: harvestTheme },
     controls: {
+      /* Docgen lists every class member it can see, so the protected signals a
+         component computes for itself showed up in the docs table with a control
+         beside them, inviting someone to set a value that goes nowhere. None of
+         these is an input or an output; a name that is not here stays visible,
+         which is the safe way round. */
+      exclude: [
+        'hostClasses',
+        'barClass',
+        'isDisabled',
+        'imageFailed',
+        'showImage',
+        'labelsItself',
+        'initials',
+        'paused',
+        'dismiss',
+      ],
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,

@@ -78,6 +78,10 @@ with one of its own wins:
 order Tailwind happens to write its rules in. Non-conflicting classes (`mt-4`)
 are simply kept.
 
+Most components style their own host element, so the class lands there. `Card`
+styles an inner `<article>` and merges onto that instead; the effect is the
+same, but a layout utility meant for the outer element is not where you expect.
+
 This runs through `tailwind-variants`, which merges on its own for standard
 scales. Our radius scale is named rather than numeric, so `rounded-button` and
 `rounded-card` are declared in `projects/ui/src/lib/tvConfig.ts`. **Add a token
