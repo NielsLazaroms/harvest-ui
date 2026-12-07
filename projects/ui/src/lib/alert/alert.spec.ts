@@ -123,7 +123,7 @@ describe('Alert', () => {
       const el = bar(alert)!;
       expect(el).not.toBeNull();
       expect(el.className).toContain('bg-danger');
-      expect(el.style.animation).toContain('4000ms');
+      expect(el.style.animationDuration).toBe('4000ms');
       expect(el.style.animationPlayState).toBe('running');
       fixture.destroy();
     });

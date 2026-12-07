@@ -35,8 +35,6 @@ export class Alert {
 
   protected readonly barClass = computed(() => alertBarTone[this.tone()]);
 
-  protected readonly barStyle = computed(() => `hv-drain ${this.duration()}ms linear forwards`);
-
   protected readonly hostClasses = computed(() =>
     alertVariants({
       tone: this.tone(),
