@@ -42,6 +42,34 @@ npx ng build ui --watch --configuration development
 
 Not set up. The website installs the library from `dist/ui` over the filesystem.
 
+## Forms
+
+`Input` binds three ways, and all three are covered by stories:
+
+```html
+<hv-input [(value)]="email" />
+<!-- on its own -->
+<hv-input [formControl]="control" />
+<!-- reactive / ngModel -->
+<hv-input [formField]="f.email" />
+<!-- signal forms -->
+```
+
+The signal-forms contract (`FormValueControl`) asks only that `value` be a
+`model()`, which it already was. `ControlValueAccessor` is implemented on top
+for `formControlName` and `ngModel`; Angular's own docs call that the
+backwards-compatible path and prefer the contract.
+
+Two things worth knowing if you add another form control:
+
+- The `FormField` directive's input is aliased **`formField`**, not `field`.
+  Binding `[field]` fails with `NG0303`.
+- `setDisabledState` cannot write to the `disabled` input, so a separate signal
+  holds the form-driven state and the two are OR-ed. A field disabled by a form
+  and one disabled by the template both end up disabled.
+
+`@angular/forms` is a peer dependency because of this.
+
 ## Overriding a component's classes
 
 Button and Badge take a `class` like any element, and a utility that clashes
