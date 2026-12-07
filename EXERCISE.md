@@ -6,11 +6,14 @@ groen te krijgen zonder ze aan te passen.
 ```bash
 git checkout exercise/alert
 npm install
-npm test                 # 10 failures in alert.spec.ts — je startpunt
+npm test                 # 9 failures in alert.spec.ts — je startpunt
 npm run storybook        # :6006, je werk verschijnt onder Harvest/Alert
 ```
 
 > Op `master` staat de uitgewerkte Alert. Werk op `exercise/alert`.
+
+De spec is de opdracht. Alles wat de Alert moet doen staat in `alert.spec.ts`;
+hieronder staat alleen wat de tests je niet kunnen vertellen.
 
 ## Wat een Alert is
 
@@ -23,38 +26,32 @@ en er loopt een balk leeg langs de onderrand, in de kleur van de tone. Daarna
 verbergt de alert zichzelf en emit hij `dismissed`. Hoveren pauzeert hem.
 
 Laat CSS de tijd bijhouden. `@keyframes hv-drain` staat al in `theme.css`, en
-`animation-play-state` pauzeert een animatie voor je. Met een `setTimeout` kom
-je er ook, maar dan moet je voor pauzeren-bij-hover zelf de resterende
-milliseconden bijhouden — en hem opruimen bij destroy.
+`animation-play-state` pauzeert een animatie voor je. Bind daarbij álle
+`animation-*` longhands op één plek inline: geef je de naam via een class en
+alleen de duur inline, dan bestaat de animatie één frame lang met `0s`, is hij
+meteen klaar, en is je alert weg voordat iemand hem gelezen heeft. Geen test
+vangt dat af — je ziet het pas in de browser, en dan niet elke keer.
 
 ## Wat je krijgt
 
 | Bestand            | Staat                                                            |
 | ------------------ | ---------------------------------------------------------------- |
-| `alertTypes.ts`    | **gegeven** — de API die je moet ondersteunen                    |
 | `alert.spec.ts`    | **gegeven** — dit is "klaar". Niet aanpassen.                    |
 | `alert.stories.ts` | **gegeven** — acht stories die moeten renderen als je klaar bent |
-| `alert.ts`         | stub — voor jou                                                  |
-| `alert.html`       | stub — voor jou                                                  |
-| `alertVariants.ts` | stub — voor jou                                                  |
-| `index.ts`         | stub — er mist één regel                                         |
-| `public-api.ts`    | er mist één regel                                                |
+| `alertTypes.ts`    | **gegeven** — zodat spec en stories compileren                   |
+| `alert.ts`         | de inputs staan er, de rest is voor jou                          |
+| `alert.html`       | leeg, op één `<ng-content />` na                                 |
+| `alertVariants.ts` | de vorm staat er, de klassen zijn voor jou                       |
 
 ## De conventies van deze bibliotheek
 
 Lees deze voordat je iets schrijft. Elk antwoord staat al ergens in de repo.
 
-1. **Welke vorm?** `Button` en `Badge` gebruiken een attribute selector op een
-   echt element, met één `data`-object. `Card` is een element-component met
-   losse inputs. In de README staat welke regel wanneer geldt. Alert volgt er
-   één van — bepaal welke, en waarom, voordat je begint.
-2. **Klassen komen uit `tv()`**, in een `*Variants.ts` naast de component. Kijk
+1. **Klassen komen uit `tv()`**, in een `*Variants.ts` naast de component. Kijk
    naar `button/buttonVariants.ts` voor de vorm.
-3. **Geef `tvConfig` mee** als tweede argument aan `tv()`, zoals Button en Badge
-   doen. Laat je hem weg, dan faalt precies één test — lees de melding, die
-   vertelt je exact wat er stuk is.
-4. **Tokens, nooit kale kleuren.** `border-l-danger`, niet `border-l-red-700`.
-5. **Templates staan in hun eigen `.html`-bestand.**
+2. **Tokens, nooit kale kleuren.** `border-l-danger`, niet `border-l-red-700`.
+3. **Templates staan in hun eigen `.html`-bestand.** `card/card.html` doet het
+   projecteren van een heading, een bericht en een slot al voor.
 
 ## Klaar wanneer
 
