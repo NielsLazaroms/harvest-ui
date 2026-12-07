@@ -1,0 +1,11 @@
+@if (heading()) {
+  <strong class="font-semibold">{{ heading() }}</strong>
+}
+
+<div class="text-muted-foreground">
+  <ng-content />
+</div>
+
+<div class="mt-1 empty:hidden">
+  <ng-content select="[alertAction]" />
+</div>

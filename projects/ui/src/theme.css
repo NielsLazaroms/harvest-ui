@@ -11,6 +11,11 @@
   --color-muted-foreground: #3e3e3e;
   --color-border: #e4dcd3;
 
+  --color-info: #2b5566;
+  --color-success: #2f6b3a;
+  --color-warning: #a8690a;
+  --color-danger: #9a2b1a;
+
   --radius-button: 9999px;
   --radius-card: 0.625rem;
 
