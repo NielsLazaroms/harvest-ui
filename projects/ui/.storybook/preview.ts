@@ -24,8 +24,6 @@ export default definePreview({
 
   initialGlobals: { theme: 'light' },
 
-  /* No component takes a theme input, so there is nothing to pass down: the
-     class on <html> changes what the tokens resolve to and every story follows. */
   decorators: [
     (story, context) => {
       document.documentElement.classList.toggle('dark', context.globals['theme'] === 'dark');
@@ -36,11 +34,7 @@ export default definePreview({
   parameters: {
     docs: { theme: harvestTheme },
     controls: {
-      /* Docgen lists every class member it can see, so the protected signals a
-         component computes for itself showed up in the docs table with a control
-         beside them, inviting someone to set a value that goes nowhere. None of
-         these is an input or an output; a name that is not here stays visible,
-         which is the safe way round. */
+      // Internals docgen picks up. Not inputs or outputs, so not the API.
       exclude: [
         'hostClasses',
         'barClass',

@@ -1,12 +1,7 @@
+// Literal values: the manager runs outside the preview and never loads theme.css,
+// so a token change does not reach this file.
 import { create } from 'storybook/theming/create';
 
-/**
- * Storybook's chrome in Harvest's colours, taken from harvest.nl.
- *
- * The manager runs outside the preview iframe and never loads theme.css, so
- * these are literal values rather than the tokens themselves. Change a token
- * and the stories restyle; this file does not follow.
- */
 export const harvestTheme = create({
   base: 'light',
 

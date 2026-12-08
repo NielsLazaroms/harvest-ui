@@ -25,7 +25,6 @@ export const alertVariants = tv(
   tvConfig,
 );
 
-/** The countdown bar's fill, per tone. */
 export const alertBarTone: Record<AlertTone, string> = {
   info: 'bg-info',
   success: 'bg-success',

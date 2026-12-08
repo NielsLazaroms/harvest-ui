@@ -2,9 +2,6 @@
 @import '../src/theme.css';
 @source '../src';
 
-/* The canvas reads its colour from the token rather than from a fixed value in
-   the Storybook config, so flipping the theme in the toolbar moves the page
-   itself and not only the component on it. */
 body {
   background-color: var(--color-canvas);
   color: var(--color-surface-foreground);

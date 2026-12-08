@@ -64,9 +64,6 @@ describe('Card', () => {
     expect(card.className.split(/\s+/)).not.toContain('rounded-none');
   });
 
-  /* A static class is not the same as a bound one: Angular keeps the literal
-     attribute on the host as well as handing it to the input. Worth pinning,
-     because it means a spacing utility written this way applies twice. */
   it('keeps a static class on the host as well as passing it to the article', () => {
     const fixture = TestBed.createComponent(StaticHost);
     fixture.detectChanges();
