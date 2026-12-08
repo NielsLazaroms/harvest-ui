@@ -1,6 +1,6 @@
 # Masterclass-opdracht: bouw de Alert-component
 
-Begin op de branch `exercise/alert`; op `master` staat de uitgewerkte Alert.
+Begin op de branch `exercise/alert`; op `main` staat de uitgewerkte Alert.
 Negen tests in `alert.spec.ts` falen daar. Maak ze groen zonder ze aan te
 passen, en zorg dat de acht stories renderen. De spec is de opdracht —
 hieronder staat alleen wat de tests je niet vertellen.
@@ -46,5 +46,5 @@ Elk antwoord staat al ergens in de repo.
 
 ## Als je vastloopt
 
-`git diff exercise/alert master -- projects/ui/src/lib/alert` is het antwoord.
+`git diff exercise/alert main -- projects/ui/src/lib/alert` is het antwoord.
 Probeer er niet naar te kijken.
