@@ -11,6 +11,7 @@ import { skeletonVariants } from './skeletonVariants';
   },
 })
 export class Skeleton {
+  /** `line` for text, `block` for a card or image, `circle` for an avatar. */
   readonly shape = input<SkeletonShape>('line');
 
   readonly userClass = input('', { alias: 'class' });

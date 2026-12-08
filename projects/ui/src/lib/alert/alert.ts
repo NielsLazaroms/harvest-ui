@@ -17,10 +17,12 @@ export class Alert {
 
   readonly heading = input('');
 
+  /** Milliseconds before it dismisses itself. 0 keeps it on screen. */
   readonly duration = input(0);
 
   readonly userClass = input('', { alias: 'class' });
 
+  /** Emits once, when the countdown runs out. */
   readonly dismissed = output<void>();
 
   protected readonly paused = signal(false);

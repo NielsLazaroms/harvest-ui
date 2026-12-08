@@ -13,6 +13,7 @@ import { buttonVariants } from './buttonVariants';
   },
 })
 export class Button {
+  /** Appearance and state together: variant, size, disabled. */
   readonly data = input<Partial<ButtonTypes>>({});
 
   readonly userClass = input('', { alias: 'class' });

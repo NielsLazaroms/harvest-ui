@@ -10,6 +10,7 @@ import { badgeVariants } from './badgeVariants';
   },
 })
 export class Badge {
+  /** Appearance: which tone the badge carries. */
   readonly data = input<Partial<BadgeTypes>>({});
 
   readonly userClass = input('', { alias: 'class' });

@@ -12,10 +12,12 @@ import { avatarVariants } from './avatarVariants';
   },
 })
 export class Avatar {
+  /** Falls back to the initials from `name` when absent or when it fails to load. */
   readonly src = input('');
 
   readonly name = input('');
 
+  /** `circle` uses the button radius, `square` the card radius. */
   readonly shape = input<AvatarShape>('circle');
 
   readonly size = input<AvatarSize>('md');
