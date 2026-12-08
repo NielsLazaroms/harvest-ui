@@ -68,17 +68,37 @@ describe('Alert', () => {
 
   it('defaults to the info tone', () => {
     const { alert } = setup();
-    expect(alert.className).toContain('border-l-info');
+    expect(alert.className).toContain('bg-info/10');
+    expect(alert.className).toContain('border-info/30');
   });
 
   it.each([
-    ['success', 'border-l-success'],
-    ['warning', 'border-l-warning'],
-    ['danger', 'border-l-danger'],
+    ['success', 'bg-success/10'],
+    ['warning', 'bg-warning/10'],
+    ['danger', 'bg-danger/10'],
   ] as const)('carries the %s tone', (tone, expected) => {
     const { alert } = setup(tone);
     expect(alert.className).toContain(expected);
-    expect(alert.className).not.toContain('border-l-info');
+    expect(alert.className).not.toContain('bg-info/10');
+  });
+
+  it('carries no accent border down one side', () => {
+    const { alert } = setup('danger');
+    expect(alert.className).not.toContain('border-l');
+  });
+
+  it.each([
+    ['info', 'text-info'],
+    ['success', 'text-success'],
+    ['warning', 'text-warning'],
+    ['danger', 'text-danger'],
+  ] as const)('marks the %s tone with an icon, hidden from screen readers', (tone, expected) => {
+    const { alert } = setup(tone);
+    const icon = alert.querySelector('[data-testid="alert-icon"]') as HTMLElement;
+    expect(icon).not.toBeNull();
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    expect(icon.className).toContain(expected);
+    expect(icon.querySelector('svg')).not.toBeNull();
   });
 
   it('shows the heading', () => {
@@ -99,9 +119,9 @@ describe('Alert', () => {
   });
 
   it('lets a consumer override a conflicting class', () => {
-    const { alert } = setup('danger', 'Let op', 'border-l-info');
-    expect(alert.className).toContain('border-l-info');
-    expect(alert.className).not.toContain('border-l-danger');
+    const { alert } = setup('danger', 'Let op', 'bg-info/10');
+    expect(alert.className).toContain('bg-info/10');
+    expect(alert.className).not.toContain('bg-danger/10');
   });
 
   it('is exported from the public API', () => {
@@ -123,6 +143,7 @@ describe('Alert', () => {
       const el = bar(alert)!;
       expect(el).not.toBeNull();
       expect(el.className).toContain('bg-danger');
+      expect((el.parentElement as HTMLElement).className).toContain('bg-danger/20');
       expect(el.style.animationDuration).toBe('4000ms');
       expect(el.style.animationPlayState).toBe('running');
       fixture.destroy();

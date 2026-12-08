@@ -1,6 +1,6 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import type { AlertTone } from './alertTypes';
-import { alertBarTone, alertVariants } from './alertVariants';
+import { alertBarTone, alertIconTone, alertTrackTone, alertVariants } from './alertVariants';
 
 @Component({
   selector: 'hv-alert',
@@ -28,6 +28,8 @@ export class Alert {
   protected readonly paused = signal(false);
   private readonly visible = signal(true);
 
+  protected readonly iconClass = computed(() => alertIconTone[this.tone()]);
+  protected readonly trackClass = computed(() => alertTrackTone[this.tone()]);
   protected readonly barClass = computed(() => alertBarTone[this.tone()]);
 
   protected readonly hostClasses = computed(() =>
