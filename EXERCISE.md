@@ -39,7 +39,7 @@ Elk antwoord staat al ergens in de repo.
 
 1. Leid `AlertTone` af uit de `tv()`-aanroep met `VariantProps`, zoals
    `buttonTypes.ts` doet, in plaats van de handgeschreven union.
-2. Vervang `alertBarTone` door `tv` slots, zodat root en balk uit één recipe komen.
+2. Vervang `alertTone` door `tv` slots, zodat root, icoon en balk uit één recipe komen.
 3. Voeg een sluitknop toe die ook met het toetsenbord bereikbaar is.
 4. Voeg een `solid`-variant toe; daar horen `--color-*-foreground` tokens bij
    die nog niet bestaan.
