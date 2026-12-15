@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { Button } from './button';
-import type { ButtonVariants } from './buttonVariants';
+import { buttonVariants, type ButtonVariants } from './buttonVariants';
 
 type ButtonStoryArgs = {
   variant: NonNullable<ButtonVariants['variant']>;
@@ -46,9 +46,15 @@ export const Sizes: Story = {
   }),
 };
 
-export const AsLink: Story = {
+/**
+ * The component only matches a native `button`. Something that navigates should stay
+ * an anchor, so for that case take the classes straight from the recipe: same single
+ * source of truth, no second component.
+ */
+export const LinkWearingTheButtonClasses: Story = {
   render: () => ({
-    template: `<a hvButton [data]="{ variant: 'secondary' }" href="#">An anchor, styled as a button</a>`,
+    props: { linkClass: buttonVariants({ variant: 'secondary' }) },
+    template: `<a [class]="linkClass" href="#">A link, wearing the button's classes</a>`,
   }),
 };
 

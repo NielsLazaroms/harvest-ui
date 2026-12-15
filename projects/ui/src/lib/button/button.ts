@@ -1,15 +1,13 @@
-import { Component, ElementRef, computed, inject, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import type { ButtonTypes } from './buttonTypes';
 import { buttonVariants } from './buttonVariants';
 
 @Component({
-  selector: 'button[hvButton], a[hvButton]',
+  selector: 'button[hvButton]',
   templateUrl: './button.html',
   host: {
     '[class]': 'hostClasses()',
-    '[attr.aria-disabled]': 'isDisabled() ? "true" : null',
-    '[attr.disabled]': 'isDisabled() && !isAnchor ? "" : null',
-    '[attr.tabindex]': 'isDisabled() ? "-1" : null',
+    '[attr.disabled]': 'isDisabled() ? "" : null',
   },
 })
 export class Button {
@@ -17,10 +15,6 @@ export class Button {
   readonly data = input<Partial<ButtonTypes>>({});
 
   readonly userClass = input('', { alias: 'class' });
-
-  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
-
-  protected readonly isAnchor = this.host.nativeElement.tagName === 'A';
 
   protected readonly isDisabled = computed(() => !!this.data().disabled);
 

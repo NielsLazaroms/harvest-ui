@@ -5,31 +5,21 @@ import type { ButtonTypes } from './buttonTypes';
 
 @Component({
   imports: [Button],
-  template: `
-    <button hvButton [data]="data()" [class]="extra()">Oogst</button>
-    <a hvButton href="#" [data]="anchorData()">Link</a>
-  `,
+  template: ` <button hvButton [data]="data()" [class]="extra()">Oogst</button> `,
 })
 class Host {
   readonly data = signal<Partial<ButtonTypes>>({});
-  readonly anchorData = signal<Partial<ButtonTypes>>({ variant: 'secondary' });
   readonly extra = signal('');
 }
 
-function setup(
-  data: Partial<ButtonTypes> = {},
-  extra = '',
-  anchorData: Partial<ButtonTypes> = { variant: 'secondary' },
-) {
+function setup(data: Partial<ButtonTypes> = {}, extra = '') {
   const fixture = TestBed.createComponent(Host);
   fixture.componentInstance.data.set(data);
-  fixture.componentInstance.anchorData.set(anchorData);
   fixture.componentInstance.extra.set(extra);
   fixture.detectChanges();
   return {
     fixture,
     button: fixture.nativeElement.querySelector('button') as HTMLButtonElement,
-    anchor: fixture.nativeElement.querySelector('a') as HTMLAnchorElement,
   };
 }
 
@@ -47,35 +37,22 @@ describe('Button', () => {
     expect(button.className).not.toContain('bg-primary');
   });
 
-  it('styles a native anchor the same way', () => {
-    const { anchor } = setup();
-    expect(anchor.tagName).toBe('A');
-    expect(anchor.className).toContain('bg-muted');
-    expect(anchor.className).toContain('rounded-button');
-  });
-
   describe('when disabled', () => {
-    it('sets disabled, aria-disabled and tabindex together', () => {
+    it('sets the native disabled attribute, which is all a button needs', () => {
       const { button } = setup({ disabled: true });
       expect(button.hasAttribute('disabled')).toBe(true);
-      expect(button.getAttribute('aria-disabled')).toBe('true');
-      expect(button.getAttribute('tabindex')).toBe('-1');
       expect(button.className).toContain('opacity-50');
     });
 
-    it('leaves disabled off an anchor, which has no such attribute', () => {
-      const { anchor } = setup({}, '', { variant: 'secondary', disabled: true });
-      expect(anchor.hasAttribute('disabled')).toBe(false);
-      expect(anchor.getAttribute('aria-disabled')).toBe('true');
-      expect(anchor.getAttribute('tabindex')).toBe('-1');
-      expect(anchor.tabIndex).toBe(-1);
-    });
-
-    it('sets none of them when enabled', () => {
-      const { button } = setup({ disabled: false });
-      expect(button.hasAttribute('disabled')).toBe(false);
+    it('adds no aria-disabled or tabindex, because disabled already says it', () => {
+      const { button } = setup({ disabled: true });
       expect(button.getAttribute('aria-disabled')).toBeNull();
       expect(button.getAttribute('tabindex')).toBeNull();
+    });
+
+    it('sets nothing when enabled', () => {
+      const { button } = setup({ disabled: false });
+      expect(button.hasAttribute('disabled')).toBe(false);
     });
   });
 
