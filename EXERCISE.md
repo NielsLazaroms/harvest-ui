@@ -2,8 +2,8 @@
 
 Begin op de branch `exercise/alert`; op `main` staat de uitgewerkte Alert.
 Dertien tests in `alert.spec.ts` falen daar. Maak ze groen zonder ze aan te
-passen, en zorg dat de acht stories renderen. De spec is de opdracht —
-hieronder staat alleen wat de tests je niet vertellen.
+passen, en zorg dat de acht stories renderen. De spec is de opdracht.
+Hieronder staat alleen wat de tests je niet vertellen.
 
 ```bash
 git checkout exercise/alert
@@ -20,7 +20,7 @@ zijn `alert.ts`, `alert.html` en `alertVariants.ts`.
 
 Laat CSS de tijd bijhouden: `@keyframes hv-drain` staat in `theme.css`, en
 `animation-play-state` pauzeert een animatie voor je. Bind álle `animation-*`
-longhands op één plek inline — geef je de naam via een class en alleen de duur
+longhands op één plek inline. Geef je de naam via een class en alleen de duur
 inline, dan bestaat de animatie één frame lang met `0s` en is je alert weg
 voordat iemand hem gelezen heeft. Geen test vangt dat af; je ziet het in de
 browser, en niet elke keer.
