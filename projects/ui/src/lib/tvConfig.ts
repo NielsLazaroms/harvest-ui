@@ -1,8 +1,7 @@
 import { createTwMerge } from 'tailwind-variants/config';
 
-// Radius only. tailwind-merge rejects rounded-button and rounded-card as radii it
-// does not recognise, so without this it keeps both classes and an override fails
-// silently. Colours need no entry; its colour groups take any value.
+// tailwind-merge does not recognise rounded-button or rounded-card as radii, so an
+// override of either fails silently without this. Colour groups take any value.
 
 export const harvestTwMerge = createTwMerge({
   extend: {
