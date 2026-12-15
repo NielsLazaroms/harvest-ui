@@ -16,6 +16,6 @@ export class Badge {
   readonly userClass = input('', { alias: 'class' });
 
   protected readonly hostClasses = computed(() =>
-    badgeVariants({ tone: this.data().tone, class: this.userClass() }),
+    badgeVariants({ ...this.data(), class: this.userClass() }),
   );
 }

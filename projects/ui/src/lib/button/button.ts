@@ -7,7 +7,7 @@ import { buttonVariants } from './buttonVariants';
   templateUrl: './button.html',
   host: {
     '[class]': 'hostClasses()',
-    '[attr.disabled]': 'isDisabled() ? "" : null',
+    '[attr.disabled]': 'data().disabled ? "" : null',
   },
 })
 export class Button {
@@ -16,14 +16,7 @@ export class Button {
 
   readonly userClass = input('', { alias: 'class' });
 
-  protected readonly isDisabled = computed(() => !!this.data().disabled);
-
   protected readonly hostClasses = computed(() =>
-    buttonVariants({
-      variant: this.data().variant,
-      size: this.data().size,
-      disabled: this.data().disabled,
-      class: this.userClass(),
-    }),
+    buttonVariants({ ...this.data(), class: this.userClass() }),
   );
 }
