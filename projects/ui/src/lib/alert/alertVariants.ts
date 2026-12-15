@@ -25,25 +25,11 @@ export const alertVariants = tv(
   tvConfig,
 );
 
-export const alertIconTone: Record<AlertTone, string> = {
-  info: 'text-info',
-  success: 'text-success',
-  warning: 'text-warning',
-  danger: 'text-danger',
-};
-
-export const alertTrackTone: Record<AlertTone, string> = {
-  info: 'bg-info/20',
-  success: 'bg-success/20',
-  warning: 'bg-warning/20',
-  danger: 'bg-danger/20',
-};
-
-export const alertBarTone: Record<AlertTone, string> = {
-  info: 'bg-info',
-  success: 'bg-success',
-  warning: 'bg-warning',
-  danger: 'bg-danger',
+export const alertTone: Record<AlertTone, { icon: string; track: string; bar: string }> = {
+  info: { icon: 'text-info', track: 'bg-info/20', bar: 'bg-info' },
+  success: { icon: 'text-success', track: 'bg-success/20', bar: 'bg-success' },
+  warning: { icon: 'text-warning', track: 'bg-warning/20', bar: 'bg-warning' },
+  danger: { icon: 'text-danger', track: 'bg-danger/20', bar: 'bg-danger' },
 };
 
 export type AlertVariants = VariantProps<typeof alertVariants>;

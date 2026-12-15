@@ -1,4 +1,9 @@
-<span aria-hidden="true" data-testid="alert-icon" class="mt-px shrink-0" [class]="iconClass()">
+<span
+  aria-hidden="true"
+  data-testid="alert-icon"
+  class="mt-px shrink-0"
+  [class]="toneClasses().icon"
+>
   @switch (tone()) {
     @case ('success') {
       <svg viewBox="0 0 20 20" fill="currentColor" class="size-4">
@@ -57,12 +62,12 @@
   <span
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden"
-    [class]="trackClass()"
+    [class]="toneClasses().track"
   >
     <span
       data-testid="alert-countdown"
       class="block h-full origin-left"
-      [class]="barClass()"
+      [class]="toneClasses().bar"
       [style.animation-name]="'hv-drain'"
       [style.animation-duration.ms]="duration()"
       [style.animation-timing-function]="'linear'"
