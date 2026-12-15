@@ -7,7 +7,7 @@ import { alertVariants } from './alertVariants';
   templateUrl: './alert.html',
   host: {
     role: 'alert',
-    '[class]': 'hostClasses()',
+    '[class]': 'classes().root',
     '(mouseenter)': 'paused.set(true)',
     '(mouseleave)': 'paused.set(false)',
   },
@@ -33,17 +33,10 @@ export class Alert {
   protected readonly paused = signal(false);
   private readonly visible = signal(true);
 
-  private readonly slots = computed(() => alertVariants({ tone: this.tone() }));
-
-  protected readonly hostClasses = computed(() =>
-    this.slots().root({
-      class: `${this.userClass()} ${this.visible() ? '' : 'hidden'}`.trim(),
-    }),
-  );
-
   protected readonly classes = computed(() => {
-    const slots = this.slots();
+    const slots = alertVariants({ tone: this.tone() });
     return {
+      root: slots.root({ class: `${this.userClass()} ${this.visible() ? '' : 'hidden'}`.trim() }),
       icon: slots.icon(),
       close: slots.close(),
       track: slots.track(),
