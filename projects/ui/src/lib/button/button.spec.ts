@@ -7,17 +7,23 @@ import type { ButtonTypes } from './buttonTypes';
   imports: [Button],
   template: `
     <button hvButton [data]="data()" [class]="extra()">Oogst</button>
-    <a hvButton href="#" [data]="{ variant: 'secondary' }">Link</a>
+    <a hvButton href="#" [data]="anchorData()">Link</a>
   `,
 })
 class Host {
   readonly data = signal<Partial<ButtonTypes>>({});
+  readonly anchorData = signal<Partial<ButtonTypes>>({ variant: 'secondary' });
   readonly extra = signal('');
 }
 
-function setup(data: Partial<ButtonTypes> = {}, extra = '') {
+function setup(
+  data: Partial<ButtonTypes> = {},
+  extra = '',
+  anchorData: Partial<ButtonTypes> = { variant: 'secondary' },
+) {
   const fixture = TestBed.createComponent(Host);
   fixture.componentInstance.data.set(data);
+  fixture.componentInstance.anchorData.set(anchorData);
   fixture.componentInstance.extra.set(extra);
   fixture.detectChanges();
   return {
@@ -55,6 +61,14 @@ describe('Button', () => {
       expect(button.getAttribute('aria-disabled')).toBe('true');
       expect(button.getAttribute('tabindex')).toBe('-1');
       expect(button.className).toContain('opacity-50');
+    });
+
+    it('leaves disabled off an anchor, which has no such attribute', () => {
+      const { anchor } = setup({}, '', { variant: 'secondary', disabled: true });
+      expect(anchor.hasAttribute('disabled')).toBe(false);
+      expect(anchor.getAttribute('aria-disabled')).toBe('true');
+      expect(anchor.getAttribute('tabindex')).toBe('-1');
+      expect(anchor.tabIndex).toBe(-1);
     });
 
     it('sets none of them when enabled', () => {
