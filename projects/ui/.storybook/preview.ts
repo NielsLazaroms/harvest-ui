@@ -37,10 +37,7 @@ export default definePreview({
       // Internals docgen picks up. Not inputs or outputs, so not the API.
       exclude: [
         'hostClasses',
-        'iconClass',
-        'trackClass',
-        'barClass',
-        'isDisabled',
+        'classes',
         'imageFailed',
         'showImage',
         'labelsItself',

@@ -60,6 +60,33 @@ function setupWithDuration(duration: number, tone: AlertTone = 'info') {
   };
 }
 
+@Component({
+  imports: [Alert],
+  template: `
+    <hv-alert [dismissible]="true" [closeLabel]="label()" (dismissed)="onDismissed()">
+      Opgeslagen.
+    </hv-alert>
+  `,
+})
+class ClosableHost {
+  readonly label = signal('Sluiten');
+  readonly dismissed: true[] = [];
+  onDismissed() {
+    this.dismissed.push(true);
+  }
+}
+
+function setupClosable(label = 'Sluiten') {
+  const fixture = TestBed.createComponent(ClosableHost);
+  fixture.componentInstance.label.set(label);
+  fixture.detectChanges();
+  return {
+    fixture,
+    alert: fixture.nativeElement.querySelector('hv-alert') as HTMLElement,
+    dismissed: fixture.componentInstance.dismissed,
+  };
+}
+
 describe('Alert', () => {
   it('announces itself to assistive technology', () => {
     const { alert } = setup();
@@ -170,6 +197,56 @@ describe('Alert', () => {
       expect(dismissed).toHaveLength(1);
       expect(classes).toContain('hidden');
       expect(classes).not.toContain('flex');
+      fixture.destroy();
+    });
+  });
+
+  describe('the close button', () => {
+    function close(alert: HTMLElement) {
+      return alert.querySelector('[data-testid="alert-close"]') as HTMLButtonElement | null;
+    }
+
+    it('stays away unless the alert is dismissible', () => {
+      const { alert } = setup();
+      expect(close(alert)).toBeNull();
+    });
+
+    it('is a real button with an accessible name, so the keyboard reaches it', () => {
+      const { fixture, alert } = setupClosable();
+      const el = close(alert)!;
+      expect(el.tagName).toBe('BUTTON');
+      expect(el.getAttribute('type')).toBe('button');
+      expect(el.getAttribute('aria-label')).toBe('Sluiten');
+      expect(el.tabIndex).toBe(0);
+      expect(el.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+      fixture.destroy();
+    });
+
+    it('takes a label of its own', () => {
+      const { fixture, alert } = setupClosable('Melding sluiten');
+      expect(close(alert)!.getAttribute('aria-label')).toBe('Melding sluiten');
+      fixture.destroy();
+    });
+
+    it('hides the alert and emits once when it is pressed', () => {
+      const { fixture, alert, dismissed } = setupClosable();
+      close(alert)!.click();
+      fixture.detectChanges();
+
+      const classes = alert.className.split(/\s+/);
+      expect(dismissed).toHaveLength(1);
+      expect(classes).toContain('hidden');
+      expect(classes).not.toContain('flex');
+      fixture.destroy();
+    });
+
+    it('emits once however often it is pressed', () => {
+      const { fixture, alert, dismissed } = setupClosable();
+      close(alert)!.click();
+      fixture.detectChanges();
+      close(alert)!.click();
+      fixture.detectChanges();
+      expect(dismissed).toHaveLength(1);
       fixture.destroy();
     });
   });

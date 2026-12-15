@@ -1,1 +1,3 @@
-export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
+import type { AlertVariants } from './alertVariants';
+
+export type AlertTone = NonNullable<AlertVariants['tone']>;

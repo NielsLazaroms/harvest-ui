@@ -84,6 +84,18 @@ export const WithAction: Story = {
   }),
 };
 
+/** Opt in with `dismissible`. It is a real button, so Tab reaches it and Enter presses it. */
+export const Dismissible: Story = {
+  render: () => ({
+    template: `
+      <div class="max-w-md">
+        <hv-alert tone="info" heading="Let op" [dismissible]="true">
+          Je wijzigingen zijn nog niet opgeslagen.
+        </hv-alert>
+      </div>`,
+  }),
+};
+
 /** The bar drains over `duration`, then the alert hides itself. Hover to pause it. */
 export const Countdown: Story = {
   args: { tone: 'success', heading: 'Gelukt', duration: 6000 },
