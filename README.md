@@ -13,7 +13,6 @@ and imports those tokens, so changing one token restyles every consumer.
 | ------------------------------- | --------------------------------------------------------------------- |
 | `projects/ui/src/theme.css`     | The design tokens, light and dark. The source of truth for all of it. |
 | `projects/ui/src/lib/`          | The components and their stories. Six, listed in `public-api.ts`.     |
-| `EXERCISE.md`                   | The masterclass brief. Attendees build `Alert` themselves.            |
 | `projects/ui/src/public-api.ts` | The public surface of the package.                                    |
 | `projects/ui/.storybook/`       | Storybook config. `tailwind.css` pulls in Tailwind and the tokens.    |
 
