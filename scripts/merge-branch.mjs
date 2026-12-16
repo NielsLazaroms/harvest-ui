@@ -1,9 +1,16 @@
 #!/usr/bin/env node
-// Merges the storybook branch into the branch you are on, so Storybook runs here.
-// Never pushes: keeping Storybook off origin/main is the whole point.
+// Merges one of the side branches into the branch you are on, so its work lands here.
+// Never pushes: keeping these branches off origin/main is the whole point.
 import { execFileSync, execSync } from 'node:child_process';
 
-const BRANCH = 'storybook';
+// What to tell the user once the branch is in. Any other branch name works too,
+// it just gets no closing hint.
+const HINTS = {
+  storybook: 'npm run storybook        Storybook op :6006',
+  slider: 'De slider staat in projects/ui/src/lib/slider/, nog zonder stories.',
+};
+
+const BRANCH = process.argv[2];
 
 function git(args) {
   return execFileSync('git', args, {
@@ -30,7 +37,7 @@ function stop(message) {
 }
 
 // What the dependencies look like right now, so we can tell afterwards whether
-// the merge touched them. Only the dependency fields count: the two Storybook
+// the merge touched them. Only the dependency fields count: the Storybook
 // scripts move between branches as well, and those need no install.
 function depsState() {
   const lock = tryGit(['rev-parse', 'HEAD:package-lock.json']).out;
@@ -46,11 +53,15 @@ function depsState() {
   ]);
 }
 
+if (!BRANCH || !/^[\w.-]+$/.test(BRANCH)) {
+  stop('Geef een branchnaam mee:\n  node scripts/merge-branch.mjs storybook');
+}
+
 process.chdir(git(['rev-parse', '--show-toplevel']));
 
 const current = git(['rev-parse', '--abbrev-ref', 'HEAD']);
 if (current === BRANCH) {
-  stop(`Je staat al op ${BRANCH}, daar zit Storybook al in.`);
+  stop(`Je staat al op ${BRANCH}, die zit er dus al in.`);
 }
 
 if (tryGit(['rev-parse', '--verify', 'MERGE_HEAD']).ok) {
@@ -103,11 +114,11 @@ if (installed) {
   console.log('Dezelfde dependencies als hiervoor, installeren hoeft niet.');
 }
 
+const hint = HINTS[BRANCH] ? `\n  ${HINTS[BRANCH]}\n` : '';
+
 console.log(`
-Storybook staat nu in ${current}.
-
-  npm run storybook        Storybook op :6006
-
+Branch ${BRANCH} staat nu in ${current}.
+${hint}
 Terugdraaien:
   git reset --hard ORIG_HEAD${installed ? '\n  npm install' : ''}
 `);
