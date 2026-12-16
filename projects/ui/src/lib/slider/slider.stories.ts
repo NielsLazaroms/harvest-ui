@@ -39,6 +39,7 @@ export const On: Story = { args: { checked: true } };
 export const Disabled: Story = { args: { disabled: true } };
 
 export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex items-center gap-6">
@@ -53,6 +54,7 @@ export const Sizes: Story = {
 
 /** Without content it needs a label of its own, or a screen reader announces nothing. */
 export const WithoutLabel: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `<button hvSlider aria-label="Donkere modus"></button>`,
     moduleMetadata: { imports: [Slider] },
@@ -81,6 +83,7 @@ export const WithIcons: Story = {
 
 /** The three shapes it takes: a label, icons in the knob, or both at once. */
 export const LabelAndIcons: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex items-center gap-6">
