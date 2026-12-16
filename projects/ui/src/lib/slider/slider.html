@@ -1,5 +1,11 @@
 <span aria-hidden="true" [class]="classes().track">
-  <span [class]="classes().knob"></span>
+  <span [class]="classes().knob">
+    @if (checked()) {
+      <ng-content select="[sliderOn]" />
+    } @else {
+      <ng-content select="[sliderOff]" />
+    }
+  </span>
 </span>
 
 <ng-content />

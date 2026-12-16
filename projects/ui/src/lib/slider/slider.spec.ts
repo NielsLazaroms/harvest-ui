@@ -22,6 +22,18 @@ class Host {
   readonly extra = signal('');
 }
 
+@Component({
+  imports: [Slider],
+  template: `<button hvSlider [(checked)]="checked">
+    <i sliderOff>zon</i>
+    <i sliderOn>maan</i>
+    Donker
+  </button>`,
+})
+class IconHost {
+  readonly checked = signal(false);
+}
+
 function setup(
   options: Partial<{ checked: boolean; size: SliderSize; disabled: boolean; extra: string }> = {},
 ) {
@@ -75,6 +87,17 @@ describe('Slider', () => {
     button.click();
     fixture.detectChanges();
     expect(host.checked()).toBe(false);
+  });
+
+  it('swaps the marked content inside the knob', () => {
+    const fixture = TestBed.createComponent(IconHost);
+    fixture.detectChanges();
+    const knob = fixture.nativeElement.querySelector('span span') as HTMLElement;
+    expect(knob.textContent?.trim()).toBe('zon');
+
+    fixture.componentInstance.checked.set(true);
+    fixture.detectChanges();
+    expect(knob.textContent?.trim()).toBe('maan');
   });
 
   it('lets a consumer override a class', () => {
