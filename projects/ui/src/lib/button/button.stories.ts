@@ -17,6 +17,8 @@ const meta: Meta<ButtonStoryArgs> = {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
     disabled: { control: 'boolean' },
+    // The story builds this object from the three above, so a control would do nothing.
+    data: { control: false },
   },
   args: { variant: 'primary', size: 'md', disabled: false, class: '' },
   render: ({ variant, size, disabled, class: cssClass }) => ({
