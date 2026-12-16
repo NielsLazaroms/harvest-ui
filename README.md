@@ -29,6 +29,45 @@ npx ng build ui --watch --configuration development
 `ng test` can report every test as passing and still exit non-zero on an
 unhandled error, so read the exit code, not the summary.
 
+## Releasing
+
+The library publishes to npm as `harvest-ui`, from
+`.github/workflows/release.yml`. It runs by hand from the Actions tab, and only
+for the account named in its `if:` guard. It raises the version, builds,
+dry-runs the publish, pushes the bump and the tag atomically, and publishes
+last, so a version only reaches npm once it is on `main`.
+
+### Once, before the first release
+
+npm cannot configure a trusted publisher for a package that does not exist, so
+the first version goes out by hand:
+
+```bash
+npm login
+npx ng build ui
+cd dist/ui
+npm publish --access public
+```
+
+Then point npm at the workflow. This needs npm 11.15.0 or newer and 2FA on the
+account:
+
+```bash
+npm trust github harvest-ui --file release.yml \
+  --repo NielsLazaroms/harvest-ui --allow-publish
+```
+
+The same thing lives on npmjs.com under Packages, harvest-ui, Settings, Trusted
+publishing. The fields are case sensitive, and `repository.url` in
+`projects/ui/package.json` has to match the repository exactly.
+
+Provenance is not generated while the repository is private. That costs the
+attestation, not the publish.
+
+### Every release after that
+
+Actions, "Release harvest-ui to npm", Run workflow, then patch, minor or major.
+
 ## House rules
 
 - `@angular/core`, `@angular/common` and `tailwindcss` stay in
