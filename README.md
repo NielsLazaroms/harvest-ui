@@ -13,9 +13,10 @@ token veranderen hertekent elke consumer.
 | Pad                             | Wat het is                                               |
 | ------------------------------- | -------------------------------------------------------- |
 | `projects/ui/src/theme.css`     | De design tokens, licht en donker. De bron van waarheid. |
-| `projects/ui/src/lib/`          | De componenten. Zes, op een rij in `public-api.ts`.      |
+| `projects/ui/src/lib/`          | De componenten, op een rij in `public-api.ts`.           |
 | `projects/ui/src/public-api.ts` | Het publieke oppervlak van het pakket.                   |
 | `projects/ui/.storybook/`       | Storybook-config, alleen op branch `storybook`.          |
+| `scripts/merge-branch.mjs`      | Haalt een zijbranch hierheen. Zie Branches.              |
 
 ## Commando's
 
@@ -29,26 +30,37 @@ npx ng build ui --watch --configuration development
 nul eindigen, bij een fout die niemand opvangt. Lees de exitcode, niet de
 samenvatting.
 
-## Storybook
+## Branches
 
-De config en de stories staan niet op `main`, maar op branch `storybook`. De
-devDependencies staan op allebei, met opzet: zo zijn `package.json` en de
+`main` draagt de bibliotheek zelf. Daarnaast staan er twee zijbranches, elk met
+één ding erin:
+
+| Branch      | Wat erin zit                                     |
+| ----------- | ------------------------------------------------ |
+| `storybook` | De Storybook-config en een story per component.  |
+| `slider`    | De schuifschakelaar `hv-slider`, zonder stories. |
+
+De devDependencies staan op alle drie, met opzet: zo zijn `package.json` en de
 lockfile gelijk, en kost heen en weer schakelen geen installatie.
 
-Sta je op `main`, haal Storybook dan hierheen:
+Zo haal je er een hierheen, in de branch waar je staat:
 
 ```bash
 npm run add-storybook
+npm run add-slider
 ```
 
-Dat haalt `origin/storybook` op en merget die in de branch waar je staat.
-Installeren doet het alleen als de merge echt aan de dependencies komt, en
-pushen doet het nooit, want op `origin/main` hoort Storybook niet.
-Terugdraaien:
+Dat haalt `origin/<branch>` op en merget die. Installeren doet het alleen als de
+merge echt aan de dependencies komt, en pushen doet het nooit, want op
+`origin/main` horen ze niet. Terugdraaien:
 
 ```bash
 git reset --hard ORIG_HEAD
 ```
+
+Elke branch zet zijn eigen regel onderaan `public-api.ts`, en dat is precies waar
+een merge zou botsen. `.gitattributes` zet daar `merge=union` op, dus git houdt
+allebei de regels en vraagt niets.
 
 Zodra Storybook er is, hier of op branch `storybook` zelf:
 
@@ -57,7 +69,7 @@ npm run storybook        # Storybook op :6006
 npm run build-storybook  # statische build in storybook-static/
 ```
 
-Andersom, als `main` iets nieuws heeft dat de stories moeten laten zien:
+Andersom, als `main` iets nieuws heeft dat een zijbranch moet volgen:
 
 ```bash
 git switch storybook
@@ -95,8 +107,8 @@ een eigen klasse wint:
 of van de volgorde waarin Tailwind zijn regels toevallig neerzet. Klassen die
 niet botsen (`mt-4`) blijven gewoon staan.
 
-Vijf van de zes maken hun eigen hostelement op, dus daar landt de klasse en daar
-wordt hij samengevoegd. `Card` maakt een binnenste `<article>` op, en dat kost
+Op `Card` na maakt elke component zijn eigen hostelement op, dus daar landt de
+klasse en daar wordt hij samengevoegd. `Card` maakt een binnenste `<article>` op, en dat kost
 iets dat de moeite van het weten waard is: een gebonden `[class]` komt alleen bij
 de article, terwijl een statische `class="p-8"` _ook_ op de `hv-card`-host blijft
 staan, omdat Angular het letterlijke attribuut laat staan én aan de input geeft.
