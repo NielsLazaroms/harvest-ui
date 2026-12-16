@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "add-storybook": "node scripts/merge-branch.mjs storybook",
-    "add-slider": "node scripts/merge-branch.mjs slider"
+    "add-release": "node scripts/merge-branch.mjs release"
   },
   "private": true,
   "packageManager": "npm@11.12.1",

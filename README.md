@@ -15,7 +15,7 @@ token veranderen hertekent elke consumer.
 | `projects/ui/src/theme.css`     | De design tokens, licht en donker. De bron van waarheid. |
 | `projects/ui/src/lib/`          | De componenten, op een rij in `public-api.ts`.           |
 | `projects/ui/src/public-api.ts` | Het publieke oppervlak van het pakket.                   |
-| `projects/ui/.storybook/`       | Storybook-config, alleen op branch `storybook`.          |
+| `projects/ui/.storybook/`       | Storybook-config, niet op `main`. Zie Branches.          |
 | `scripts/merge-branch.mjs`      | Haalt een zijbranch hierheen. Zie Branches.              |
 
 ## Commando's
@@ -32,13 +32,13 @@ samenvatting.
 
 ## Branches
 
-`main` draagt de bibliotheek zelf. Daarnaast staan er twee zijbranches, elk met
-één ding erin:
+`main` draagt de bibliotheek zelf, zes componenten. Daarnaast staan er twee
+zijbranches, die op elkaar stapelen:
 
-| Branch      | Wat erin zit                                     |
-| ----------- | ------------------------------------------------ |
-| `storybook` | De Storybook-config en een story per component.  |
-| `slider`    | De schuifschakelaar `hv-slider`, zonder stories. |
+| Branch      | Wat erin zit                                                               |
+| ----------- | -------------------------------------------------------------------------- |
+| `storybook` | De Storybook-config, een story per component, en `hv-slider` zonder story. |
+| `release`   | Hetzelfde, plus de stories van de slider. De eindstand.                    |
 
 De devDependencies staan op alle drie, met opzet: zo zijn `package.json` en de
 lockfile gelijk, en kost heen en weer schakelen geen installatie.
@@ -47,7 +47,7 @@ Zo haal je er een hierheen, in de branch waar je staat:
 
 ```bash
 npm run add-storybook
-npm run add-slider
+npm run add-release
 ```
 
 Dat haalt `origin/<branch>` op en merget die. Installeren doet het alleen als de
@@ -62,7 +62,7 @@ Je eigen component en de slider zetten allebei een regel onderaan
 `public-api.ts`, en dat is precies waar een merge zou botsen. `.gitattributes`
 zet daar `merge=union` op, dus git houdt allebei de regels en vraagt niets.
 
-Zodra Storybook er is, hier of op branch `storybook` zelf:
+Zodra Storybook er is, hier of op een van de twee branches zelf:
 
 ```bash
 npm run storybook        # Storybook op :6006
@@ -75,6 +75,10 @@ Andersom, als `main` iets nieuws heeft dat een zijbranch moet volgen:
 git switch storybook
 git merge main
 ```
+
+Publiceren gebeurt alleen vanaf `main`: de workflow weigert op elke andere
+branch. Wat er mee moet, mergt dus eerst naar `main`. De stories gaan nooit mee
+het pakket in, want `tsconfig.lib.json` sluit `*.stories.ts` uit.
 
 ## Het donkere thema
 
