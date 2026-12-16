@@ -61,12 +61,12 @@ describe('Slider', () => {
     host.checked.set(true);
     fixture.detectChanges();
     expect(button.getAttribute('aria-checked')).toBe('true');
-    expect(button.querySelector('span span')?.className).toContain('translate-x-5');
+    expect(button.querySelector('span span')?.className).toContain('translate-x-4.5');
   });
 
   it('moves the knob further on the large size', () => {
     const { button } = setup({ checked: true, size: 'lg' });
-    expect(button.querySelector('span span')?.className).toContain('translate-x-6');
+    expect(button.querySelector('span span')?.className).toContain('translate-x-5.5');
   });
 
   it('does nothing while disabled', () => {

@@ -39,9 +39,9 @@ export const sliderVariants = tv(
     },
 
     compoundVariants: [
-      { checked: true, size: 'sm', class: { knob: 'translate-x-4' } },
-      { checked: true, size: 'md', class: { knob: 'translate-x-5' } },
-      { checked: true, size: 'lg', class: { knob: 'translate-x-6' } },
+      { checked: true, size: 'sm', class: { knob: 'translate-x-3.5' } },
+      { checked: true, size: 'md', class: { knob: 'translate-x-4.5' } },
+      { checked: true, size: 'lg', class: { knob: 'translate-x-5.5' } },
     ],
 
     defaultVariants: {
