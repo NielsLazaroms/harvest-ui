@@ -7,7 +7,7 @@ import { execFileSync, execSync } from 'node:child_process';
 // it just gets no closing hint.
 const HINTS = {
   storybook: 'npm run storybook        Storybook op :6006',
-  slider: 'De slider staat in projects/ui/src/lib/slider/, nog zonder stories.',
+  release: 'Hierin staan ook de stories van de slider, de eindstand van de oefening.',
 };
 
 const BRANCH = process.argv[2];
