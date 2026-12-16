@@ -45,6 +45,7 @@ export default definePreview({
         'initials',
         'paused',
         'dismiss',
+        'toggle',
       ],
       matchers: {
         color: /(background|color)$/i,
