@@ -31,61 +31,6 @@ npx ng build ui --watch --configuration development
 nul eindigen, bij een fout die niemand opvangt. Lees de exitcode, niet de
 samenvatting.
 
-## Releasen
-
-De bibliotheek verschijnt op npm als `harvest-ui`, vanuit
-`.github/workflows/release.yml`. Die draait met de hand vanaf het Actions-tabblad
-en alleen voor het account dat in de `if:`-guard staat. Hij verhoogt de versie,
-bouwt, doet een droge publish, pusht de versiebump en de tag in één keer, en
-publiceert als laatste. Zo komt een versie pas op npm als hij op `main` staat.
-
-De demosite haalt de bibliotheek nog van het filesystem, niet van npm. Zie
-`harvest-site/README.md`.
-
-### Eenmalig, voor de eerste release
-
-npm stelt geen trusted publisher in voor een pakket dat nog niet bestaat, dus de
-eerste versie gaat met de hand de deur uit:
-
-```bash
-npm login
-npx ng build ui
-cd dist/ui
-npm publish --access public
-```
-
-Wijs npm daarna naar de workflow. Dit vraagt npm 11.15.0 of nieuwer en 2FA op
-het account:
-
-```bash
-npm trust github harvest-ui --file release.yml \
-  --repo NielsLazaroms/harvest-ui --allow-publish
-```
-
-Hetzelfde staat op npmjs.com onder Packages, harvest-ui, Settings, Trusted
-publishing. De velden zijn hoofdlettergevoelig, en `repository.url` in
-`projects/ui/package.json` moet exact overeenkomen met de repository.
-
-Zolang de repository privé is wordt er geen provenance aangemaakt. Dat kost je
-de attestatie, niet de publicatie.
-
-### Elke release daarna
-
-Actions, "Release harvest-ui to npm", Run workflow, en dan patch, minor of major.
-
-## Huisregels
-
-- `@angular/core`, `@angular/common` en `tailwindcss` blijven in
-  `peerDependencies`. Zet ze in `dependencies` en een consumer laadt twee kopieën
-  van Angular (`NG0203`).
-- Schrijf Tailwind-klassen voluit. Tailwind ziet geen klasse die pas tijdens het
-  draaien ontstaat, dus `'bg-' + variant` haalt de stylesheet nooit.
-- Gebruik tokenklassen (`bg-primary`, `rounded-card`), nooit kale kleuren.
-- Elke publieke component wordt geëxporteerd uit `public-api.ts`.
-- `theme.css` bereikt `dist/ui/theme.css` via de `assets`-regel in
-  `angular.json`, en is bereikbaar als `harvest-ui/theme.css` via de
-  `exports`-map in `projects/ui/package.json`. Allebei zijn nodig.
-
 ## Het donkere thema
 
 `theme.css` draagt een tweede set waarden voor dezelfde tokennamen onder
@@ -130,11 +75,3 @@ Onze radiusschaal heeft namen in plaats van cijfers, dus `rounded-button` en
 `rounded-card` staan in `projects/ui/src/lib/tvConfig.ts`. **Voeg je een token
 toe aan een groep die tailwind-merge al kent, dan moet het daar ook bij**, anders
 werken overrides van die utility stilletjes niet meer.
-
-## Bekende valkuil
-
-Draait een consumer `ng serve` tegen een `file:`-link naar `dist/ui`, start deze
-watch dan **eerst**. Start je hem onder een draaiende `ng serve`, dan schrijft
-hij `dist/ui` onder de consumer vandaan en blijft die hangen op
-`NG1010: Unknown reference` tot er aan de kant van de consumer een bestand wordt
-opgeslagen. Zie `harvest-site/README.md`.
