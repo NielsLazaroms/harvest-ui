@@ -41,6 +41,7 @@ export const BrokenPicture: Story = { args: { src: 'https://example.invalid/miss
 export const Square: Story = { args: { shape: 'square' } };
 
 export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex items-end gap-3">

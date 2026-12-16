@@ -37,6 +37,7 @@ export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Disabled: Story = { args: { disabled: true } };
 
 export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex items-center gap-3">
@@ -54,6 +55,7 @@ export const Sizes: Story = {
  * source of truth, no second component.
  */
 export const LinkWearingTheButtonClasses: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     props: { linkClass: buttonVariants({ variant: 'secondary' }) },
     template: `<a [class]="linkClass" href="#">A link, wearing the button's classes</a>`,
@@ -61,6 +63,7 @@ export const LinkWearingTheButtonClasses: Story = {
 };
 
 export const WithYourOwnClasses: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex items-center gap-3">
