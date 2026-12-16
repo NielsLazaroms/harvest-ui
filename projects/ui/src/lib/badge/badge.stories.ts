@@ -4,6 +4,7 @@ import type { BadgeVariants } from './badgeVariants';
 
 type BadgeStoryArgs = {
   tone: NonNullable<BadgeVariants['tone']>;
+  class: string;
 };
 
 const meta: Meta<BadgeStoryArgs> = {
@@ -13,10 +14,10 @@ const meta: Meta<BadgeStoryArgs> = {
   argTypes: {
     tone: { control: 'inline-radio', options: ['primary', 'neutral'] },
   },
-  args: { tone: 'primary' },
-  render: ({ tone }) => ({
-    props: { data: { tone } },
-    template: `<span hvBadge [data]="data">In season</span>`,
+  args: { tone: 'primary', class: '' },
+  render: ({ tone, class: cssClass }) => ({
+    props: { data: { tone }, cssClass },
+    template: `<span hvBadge [data]="data" [class]="cssClass">In season</span>`,
   }),
 };
 export default meta;

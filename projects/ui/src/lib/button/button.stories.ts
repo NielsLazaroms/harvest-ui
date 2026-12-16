@@ -6,6 +6,7 @@ type ButtonStoryArgs = {
   variant: NonNullable<ButtonVariants['variant']>;
   size: NonNullable<ButtonVariants['size']>;
   disabled: boolean;
+  class: string;
 };
 
 const meta: Meta<ButtonStoryArgs> = {
@@ -17,10 +18,10 @@ const meta: Meta<ButtonStoryArgs> = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
     disabled: { control: 'boolean' },
   },
-  args: { variant: 'primary', size: 'md', disabled: false },
-  render: ({ variant, size, disabled }) => ({
-    props: { data: { variant, size, disabled } },
-    template: `<button hvButton [data]="data">Harvest now</button>`,
+  args: { variant: 'primary', size: 'md', disabled: false, class: '' },
+  render: ({ variant, size, disabled, class: cssClass }) => ({
+    props: { data: { variant, size, disabled }, cssClass },
+    template: `<button hvButton [data]="data" [class]="cssClass">Harvest now</button>`,
   }),
 };
 export default meta;

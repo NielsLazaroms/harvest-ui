@@ -7,6 +7,7 @@ type AvatarStoryArgs = {
   name: string;
   shape: AvatarShape;
   size: AvatarSize;
+  class: string;
 };
 
 const portrait = 'https://i.pravatar.cc/128?img=47';
@@ -19,10 +20,10 @@ const meta: Meta<AvatarStoryArgs> = {
     shape: { control: 'inline-radio', options: ['circle', 'square'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
-  args: { src: portrait, name: 'Niels Lazaroms', shape: 'circle', size: 'md' },
-  render: (args) => ({
-    props: args,
-    template: `<hv-avatar [src]="src" [name]="name" [shape]="shape" [size]="size" />`,
+  args: { src: portrait, name: 'Niels Lazaroms', shape: 'circle', size: 'md', class: '' },
+  render: ({ class: cssClass, ...args }) => ({
+    props: { ...args, cssClass },
+    template: `<hv-avatar [src]="src" [name]="name" [shape]="shape" [size]="size" [class]="cssClass" />`,
   }),
 };
 export default meta;

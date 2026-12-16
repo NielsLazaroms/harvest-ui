@@ -4,6 +4,7 @@ import type { SkeletonShape } from './skeletonTypes';
 
 type SkeletonStoryArgs = {
   shape: SkeletonShape;
+  class: string;
 };
 
 const meta: Meta<SkeletonStoryArgs> = {
@@ -13,10 +14,10 @@ const meta: Meta<SkeletonStoryArgs> = {
   argTypes: {
     shape: { control: 'inline-radio', options: ['line', 'block', 'circle'] },
   },
-  args: { shape: 'line' },
-  render: ({ shape }) => ({
-    props: { shape },
-    template: `<hv-skeleton [shape]="shape" />`,
+  args: { shape: 'line', class: '' },
+  render: ({ shape, class: cssClass }) => ({
+    props: { shape, cssClass },
+    template: `<hv-skeleton [shape]="shape" [class]="cssClass" />`,
   }),
 };
 export default meta;
