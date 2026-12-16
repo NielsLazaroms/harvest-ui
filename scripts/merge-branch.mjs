@@ -68,7 +68,10 @@ if (tryGit(['rev-parse', '--verify', 'MERGE_HEAD']).ok) {
   stop('Er loopt nog een merge. Maak die eerst af, of: git merge --abort');
 }
 
-const dirty = git(['status', '--porcelain']);
+// Untracked files are left out on purpose: work in progress that git does not
+// track yet cannot be overwritten by a merge, and blocking on it would stop
+// someone halfway through their own component.
+const dirty = git(['status', '--porcelain', '--untracked-files=no']);
 if (dirty) {
   stop(`Je werkmap is niet schoon:\n${dirty}\n\nCommit of stash eerst.`);
 }
