@@ -23,9 +23,7 @@
                 "output": "."
               }
             ],
-            "allowedNonPeerDependencies": [
-              "tailwind-variants"
-            ]
+            "allowedNonPeerDependencies": ["tailwind-variants"]
           },
           "configurations": {
             "production": {},
