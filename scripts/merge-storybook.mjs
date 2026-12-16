@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Merges the storybook branch into the branch you are on, so Storybook runs here.
 // Never pushes: keeping Storybook off origin/main is the whole point.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 
 const BRANCH = 'storybook';
-const NPM = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 function git(args) {
-  return execFileSync('git', args, { encoding: 'utf8' }).trim();
+  return execFileSync('git', args, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
 }
 
 function tryGit(args) {
@@ -18,8 +20,8 @@ function tryGit(args) {
   }
 }
 
-function npm(args) {
-  execFileSync(NPM, args, { stdio: 'inherit', shell: process.platform === 'win32' });
+function npm(command) {
+  execSync(`npm ${command}`, { stdio: 'inherit' });
 }
 
 function stop(message) {
@@ -60,7 +62,7 @@ if (!tryGit(['merge', '--no-ff', '--no-edit', ref]).ok) {
 
   if (conflicts.length === 1 && conflicts[0] === 'package-lock.json') {
     console.log('Alleen package-lock.json botste. Ik maak hem opnieuw uit package.json.');
-    npm(['install', '--package-lock-only']);
+    npm('install --package-lock-only');
     git(['add', 'package-lock.json']);
     git(['commit', '--no-edit']);
   } else {
@@ -72,7 +74,7 @@ if (!tryGit(['merge', '--no-ff', '--no-edit', ref]).ok) {
   }
 }
 
-npm(['install']);
+npm('install');
 
 console.log(`
 Storybook staat nu in ${current}.
