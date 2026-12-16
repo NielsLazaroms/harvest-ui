@@ -30,11 +30,20 @@ function stop(message) {
 }
 
 // What the dependencies look like right now, so we can tell afterwards whether
-// the merge touched them. Both branches normally carry the same ones.
+// the merge touched them. Only the dependency fields count: the two Storybook
+// scripts move between branches as well, and those need no install.
 function depsState() {
-  return ['package.json', 'package-lock.json']
-    .map((file) => tryGit(['rev-parse', `HEAD:${file}`]).out)
-    .join(' ');
+  const lock = tryGit(['rev-parse', 'HEAD:package-lock.json']).out;
+  const manifest = tryGit(['show', 'HEAD:package.json']);
+  if (!manifest.ok) return lock;
+  const pkg = JSON.parse(manifest.out);
+  return JSON.stringify([
+    lock,
+    pkg.dependencies,
+    pkg.devDependencies,
+    pkg.peerDependencies,
+    pkg.optionalDependencies,
+  ]);
 }
 
 process.chdir(git(['rev-parse', '--show-toplevel']));
