@@ -42,6 +42,7 @@ export const Sizes: Story = {
         <button hvButton [data]="{ size: 'sm' }">Small</button>
         <button hvButton [data]="{ size: 'md' }">Medium</button>
         <button hvButton [data]="{ size: 'lg' }">Large</button>
+        <button hvButton [data]="{ size: 'xl' }">Extra large</button>
       </div>`,
   }),
 };
