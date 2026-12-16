@@ -12,24 +12,26 @@ export const sliderVariants = tv(
 
       track: 'relative inline-flex shrink-0 items-center rounded-button border transition-colors',
 
-      knob: 'absolute left-0.5 rounded-button shadow-sm transition-transform',
+      knob:
+        'absolute left-0.5 inline-flex items-center justify-center rounded-button ' +
+        'shadow-sm transition-transform',
     },
 
     variants: {
       size: {
-        sm: { track: 'h-5 w-9', knob: 'size-4' },
-        md: { track: 'h-6 w-11', knob: 'size-5' },
-        lg: { track: 'h-7 w-13', knob: 'size-6' },
+        sm: { track: 'h-5 w-9', knob: 'size-4 [&_svg]:size-2.5' },
+        md: { track: 'h-6 w-11', knob: 'size-5 [&_svg]:size-3' },
+        lg: { track: 'h-7 w-13', knob: 'size-6 [&_svg]:size-4' },
       },
 
       checked: {
         true: {
           track: 'border-primary bg-primary',
-          knob: 'bg-primary-foreground',
+          knob: 'bg-primary-foreground text-primary',
         },
         false: {
           track: 'border-border bg-muted',
-          knob: 'bg-surface',
+          knob: 'bg-surface text-muted-foreground',
         },
       },
 
