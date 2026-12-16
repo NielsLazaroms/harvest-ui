@@ -13,6 +13,8 @@ const meta: Meta<BadgeStoryArgs> = {
   tags: ['autodocs'],
   argTypes: {
     tone: { control: 'inline-radio', options: ['primary', 'neutral'] },
+    // The story builds this object from tone, so a control for it would do nothing.
+    data: { control: false },
   },
   args: { tone: 'primary', class: '' },
   render: ({ tone, class: cssClass }) => ({
