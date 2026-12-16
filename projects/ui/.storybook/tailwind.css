@@ -1,9 +1,0 @@
-@import 'tailwindcss';
-@import '../src/theme.css';
-@source '../src';
-
-body {
-  background-color: var(--color-canvas);
-  color: var(--color-surface-foreground);
-  font-family: var(--font-sans);
-}
