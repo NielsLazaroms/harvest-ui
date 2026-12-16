@@ -51,7 +51,7 @@ type Story = StoryObj<AlertStoryArgs>;
 export const Info: Story = {};
 
 export const Success: Story = {
-  args: { tone: 'success', heading: 'Gelukt', duration: 500, dismissible: true },
+  args: { tone: 'success', heading: 'Gelukt' },
   render: ({ class: cssClass, ...args }) => ({
     props: { ...args, cssClass },
     template: `
