@@ -14,7 +14,7 @@ const meta: Meta<ButtonStoryArgs> = {
   tags: ['autodocs'],
   argTypes: {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
     disabled: { control: 'boolean' },
   },
   args: { variant: 'primary', size: 'md', disabled: false },
