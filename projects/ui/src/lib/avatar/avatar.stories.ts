@@ -43,9 +43,9 @@ export const Sizes: Story = {
   render: () => ({
     template: `
       <div class="flex items-end gap-3">
-        <hv-avatar name="Anne Bakker" size="sm" />
+        <hv-avatar name="Rik van Schaick" size="sm" />
         <hv-avatar name="Niels Lazaroms" size="md" />
-        <hv-avatar name="Youssef El Amrani" size="lg" />
+        <hv-avatar name="Henk Bakker" size="lg" />
       </div>
     `,
     moduleMetadata: { imports: [Avatar] },
