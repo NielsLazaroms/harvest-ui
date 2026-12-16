@@ -15,6 +15,7 @@ token veranderen hertekent elke consumer.
 | `projects/ui/src/theme.css`     | De design tokens, licht en donker. De bron van waarheid. |
 | `projects/ui/src/lib/`          | De componenten. Zes, op een rij in `public-api.ts`.      |
 | `projects/ui/src/public-api.ts` | Het publieke oppervlak van het pakket.                   |
+| `projects/ui/.storybook/`       | Storybook-config, alleen op branch `storybook`.          |
 
 ## Commando's
 
@@ -30,12 +31,11 @@ samenvatting.
 
 ## Storybook
 
-Storybook staat niet op `main`. De config en de stories leven op branch
-`storybook`. De devDependencies blijven hier wel staan, met opzet: zo zijn
-`package.json` en de lockfile op beide branches gelijk, en kost heen en weer
-schakelen geen installatie.
+De config en de stories staan niet op `main`, maar op branch `storybook`. De
+devDependencies staan op allebei, met opzet: zo zijn `package.json` en de
+lockfile gelijk, en kost heen en weer schakelen geen installatie.
 
-Haal het hierheen met:
+Sta je op `main`, haal Storybook dan hierheen:
 
 ```bash
 npm run add-storybook
@@ -48,6 +48,13 @@ Terugdraaien:
 
 ```bash
 git reset --hard ORIG_HEAD
+```
+
+Zodra Storybook er is, hier of op branch `storybook` zelf:
+
+```bash
+npm run storybook        # Storybook op :6006
+npm run build-storybook  # statische build in storybook-static/
 ```
 
 Andersom, als `main` iets nieuws heeft dat de stories moeten laten zien:
