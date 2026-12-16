@@ -38,6 +38,7 @@ export default definePreview({
       exclude: [
         'hostClasses',
         'classes',
+        'articleClasses',
         'imageFailed',
         'showImage',
         'labelsItself',
