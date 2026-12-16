@@ -30,9 +30,10 @@ samenvatting.
 
 ## Storybook
 
-Storybook staat niet op `main`. Het leeft op branch `storybook`: dezelfde
-bibliotheek, plus de config, de stories en de elf devDependencies die ervoor
-nodig zijn. Wie alleen de componenten bouwt, installeert die niet.
+Storybook staat niet op `main`. De config en de stories leven op branch
+`storybook`. De devDependencies blijven hier wel staan, met opzet: zo zijn
+`package.json` en de lockfile op beide branches gelijk, en kost heen en weer
+schakelen geen installatie.
 
 Haal het hierheen met:
 
@@ -40,13 +41,13 @@ Haal het hierheen met:
 npm run add-storybook
 ```
 
-Dat haalt `origin/storybook` op, merget die in de branch waar je staat en draait
-`npm install`. Het pusht nooit, want op `origin/main` hoort Storybook niet.
+Dat haalt `origin/storybook` op en merget die in de branch waar je staat.
+Installeren doet het alleen als de merge echt aan de dependencies komt, en
+pushen doet het nooit, want op `origin/main` hoort Storybook niet.
 Terugdraaien:
 
 ```bash
 git reset --hard ORIG_HEAD
-npm install
 ```
 
 Andersom, als `main` iets nieuws heeft dat de stories moeten laten zien:
