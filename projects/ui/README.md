@@ -1,22 +1,23 @@
 # harvest-ui
 
-A small Angular component library styled with Tailwind v4 design tokens.
+Een kleine Angular-componentenbibliotheek, opgemaakt met design tokens van
+Tailwind v4.
 
-It ships **no compiled CSS**. It ships components and one file of tokens, and
-the consuming app runs Tailwind itself. Change a token and every component
-follows, without a release.
+Ze levert **geen gecompileerde CSS**. Ze levert componenten en één bestand met
+tokens, en de app die haar gebruikt draait Tailwind zelf. Verander een token en
+elke component volgt, zonder release.
 
-## Install
+## Installeren
 
 ```bash
 npm install harvest-ui
 ```
 
-Peers: Angular 22 (`@angular/core`, `@angular/common`) and `tailwindcss` 4.
+Peers: Angular 22 (`@angular/core`, `@angular/common`) en `tailwindcss` 4.
 
-## Setup
+## Opzetten
 
-Two lines in your stylesheet, and both matter:
+Twee regels in je stylesheet, en ze doen er allebei toe:
 
 ```css
 @import 'tailwindcss';
@@ -24,46 +25,49 @@ Two lines in your stylesheet, and both matter:
 @source '../node_modules/harvest-ui';
 ```
 
-`theme.css` defines the tokens. The `@source` line points Tailwind at the
-package so it sees the class names the components use. Without it the
-components render unstyled, because Tailwind only emits the classes it can
-find in the files it scans.
+`theme.css` zet de tokens neer. De `@source`-regel wijst Tailwind naar het
+pakket, zodat het de klassennamen ziet die de componenten gebruiken. Zonder die
+regel komen de componenten onopgemaakt tevoorschijn, want Tailwind schrijft
+alleen de klassen uit die het vindt in de bestanden die het scant.
 
-## Components
+## Componenten
 
-| Selector           | What it is                                                    |
-| ------------------ | ------------------------------------------------------------- |
-| `button[hvButton]` | Button. Always a real button, with variants and sizes.        |
-| `span[hvBadge]`    | Badge, in a tone.                                             |
-| `hv-card`          | Card, with an optional heading and two projection slots.      |
-| `hv-alert`         | Alert, with a tone, an optional countdown and a close button. |
-| `hv-avatar`        | Avatar, falling back to initials when the image is missing.   |
-| `hv-skeleton`      | Skeleton, as a line, a block or a circle.                     |
+| Selector           | Wat het is                                                       |
+| ------------------ | ---------------------------------------------------------------- |
+| `button[hvButton]` | Knop. Altijd een echte button, met varianten en maten.           |
+| `span[hvBadge]`    | Badge, in een toon.                                              |
+| `hv-card`          | Kaart, met een optionele kop en twee projectieslots.             |
+| `hv-alert`         | Melding, met een toon, een optionele aftelbalk en een sluitknop. |
+| `hv-avatar`        | Avatar, die terugvalt op initialen als de afbeelding ontbreekt.  |
+| `hv-skeleton`      | Skelet, als regel, blok of cirkel.                               |
 
-All of them are standalone, and all of them take a `class` that wins over the
-component's own classes.
+Ze zijn allemaal standalone, en ze nemen allemaal een `class` die wint van de
+eigen klassen van de component.
 
 ```html
-<button hvButton [data]="{ variant: 'secondary', size: 'sm' }">Save</button>
+<button hvButton [data]="{ variant: 'secondary', size: 'sm' }">Opslaan</button>
 
-<hv-alert tone="success" heading="Saved" [duration]="6000" [dismissible]="true">
-  Your changes are stored.
+<hv-alert tone="success" heading="Gelukt" [duration]="6000" [dismissible]="true">
+  Je wijzigingen zijn opgeslagen.
 </hv-alert>
 ```
 
-## Dark mode
+De sluitknop van `hv-alert` heeft "Sluiten" als `aria-label`. Werk je in een
+andere taal, zet dan `closeLabel`.
 
-The token names are redefined under `.dark`, so the theme is a class on the
-root element and nothing else:
+## Donker thema
+
+De tokennamen krijgen onder `.dark` andere waarden, dus het thema is een klasse
+op het rootelement en verder niets:
 
 ```ts
 document.documentElement.classList.toggle('dark', wantsDark);
 ```
 
-No component takes a theme input. Every one of them styles itself with
-`bg-muted` and friends rather than a colour, so a raw colour that slipped
-through is exactly what stays light when you flip.
+Geen enkele component neemt een thema-input. Ze maken zich allemaal op met
+`bg-muted` en soortgenoten in plaats van met een kleur, dus een kale kleur die
+erdoorheen glipte is precies wat licht blijft als je omschakelt.
 
-## Source
+## Bron
 
 https://github.com/NielsLazaroms/harvest-ui

@@ -1,46 +1,51 @@
 # harvest-ui
 
-The Harvest component library: `harvest-ui`, an Angular library styled with
-Tailwind v4 and documented in Storybook.
+De Harvest-componentenbibliotheek: `harvest-ui`, een Angular-bibliotheek
+opgemaakt met Tailwind v4 en gedocumenteerd in Storybook.
 
-The library ships **no compiled CSS**. It ships components and one file of
-design tokens (`projects/ui/src/theme.css`). Each consumer runs Tailwind itself
-and imports those tokens, so changing one token restyles every consumer.
+De bibliotheek levert **geen gecompileerde CSS**. Ze levert componenten en één
+bestand met design tokens (`projects/ui/src/theme.css`). Elk project dat de
+bibliotheek gebruikt draait Tailwind zelf en importeert die tokens, dus één
+token veranderen hertekent elke consumer.
 
-## Layout
+## Indeling
 
-| Path                            | What it is                                                            |
-| ------------------------------- | --------------------------------------------------------------------- |
-| `projects/ui/src/theme.css`     | The design tokens, light and dark. The source of truth for all of it. |
-| `projects/ui/src/lib/`          | The components and their stories. Six, listed in `public-api.ts`.     |
-| `projects/ui/src/public-api.ts` | The public surface of the package.                                    |
-| `projects/ui/.storybook/`       | Storybook config. `tailwind.css` pulls in Tailwind and the tokens.    |
+| Pad                             | Wat het is                                                         |
+| ------------------------------- | ------------------------------------------------------------------ |
+| `projects/ui/src/theme.css`     | De design tokens, licht en donker. De bron van waarheid.           |
+| `projects/ui/src/lib/`          | De componenten en hun stories. Zes, op een rij in `public-api.ts`. |
+| `projects/ui/src/public-api.ts` | Het publieke oppervlak van het pakket.                             |
+| `projects/ui/.storybook/`       | Storybook-config. `tailwind.css` haalt Tailwind en de tokens op.   |
 
-## Commands
+## Commando's
 
 ```bash
-npm run storybook        # Storybook on :6006
-npm run build-storybook  # static build into storybook-static/
-npm test                 # vitest, one spec file per component
-npx ng build ui          # builds dist/ui, an installable package
+npm run storybook        # Storybook op :6006
+npm run build-storybook  # statische build in storybook-static/
+npm test                 # vitest, één specbestand per component
+npx ng build ui          # bouwt dist/ui, een installeerbaar pakket
 npx ng build ui --watch --configuration development
 ```
 
-`ng test` can report every test as passing and still exit non-zero on an
-unhandled error, so read the exit code, not the summary.
+`ng test` kan elke test als geslaagd melden en toch met een exitcode anders dan
+nul eindigen, bij een fout die niemand opvangt. Lees de exitcode, niet de
+samenvatting.
 
-## Releasing
+## Releasen
 
-The library publishes to npm as `harvest-ui`, from
-`.github/workflows/release.yml`. It runs by hand from the Actions tab, and only
-for the account named in its `if:` guard. It raises the version, builds,
-dry-runs the publish, pushes the bump and the tag atomically, and publishes
-last, so a version only reaches npm once it is on `main`.
+De bibliotheek verschijnt op npm als `harvest-ui`, vanuit
+`.github/workflows/release.yml`. Die draait met de hand vanaf het Actions-tabblad
+en alleen voor het account dat in de `if:`-guard staat. Hij verhoogt de versie,
+bouwt, doet een droge publish, pusht de versiebump en de tag in één keer, en
+publiceert als laatste. Zo komt een versie pas op npm als hij op `main` staat.
 
-### Once, before the first release
+De demosite haalt de bibliotheek nog van het filesystem, niet van npm. Zie
+`harvest-site/README.md`.
 
-npm cannot configure a trusted publisher for a package that does not exist, so
-the first version goes out by hand:
+### Eenmalig, voor de eerste release
+
+npm stelt geen trusted publisher in voor een pakket dat nog niet bestaat, dus de
+eerste versie gaat met de hand de deur uit:
 
 ```bash
 npm login
@@ -49,90 +54,87 @@ cd dist/ui
 npm publish --access public
 ```
 
-Then point npm at the workflow. This needs npm 11.15.0 or newer and 2FA on the
-account:
+Wijs npm daarna naar de workflow. Dit vraagt npm 11.15.0 of nieuwer en 2FA op
+het account:
 
 ```bash
 npm trust github harvest-ui --file release.yml \
   --repo NielsLazaroms/harvest-ui --allow-publish
 ```
 
-The same thing lives on npmjs.com under Packages, harvest-ui, Settings, Trusted
-publishing. The fields are case sensitive, and `repository.url` in
-`projects/ui/package.json` has to match the repository exactly.
+Hetzelfde staat op npmjs.com onder Packages, harvest-ui, Settings, Trusted
+publishing. De velden zijn hoofdlettergevoelig, en `repository.url` in
+`projects/ui/package.json` moet exact overeenkomen met de repository.
 
-Provenance is not generated while the repository is private. That costs the
-attestation, not the publish.
+Zolang de repository privé is wordt er geen provenance aangemaakt. Dat kost je
+de attestatie, niet de publicatie.
 
-### Every release after that
+### Elke release daarna
 
-Actions, "Release harvest-ui to npm", Run workflow, then patch, minor or major.
+Actions, "Release harvest-ui to npm", Run workflow, en dan patch, minor of major.
 
-## House rules
+## Huisregels
 
-- `@angular/core`, `@angular/common` and `tailwindcss` stay in
-  `peerDependencies`. Put them in `dependencies` and a consumer loads two copies
-  of Angular (`NG0203`).
-- Write Tailwind classes out in full. Tailwind cannot see a class built at
-  runtime, so `'bg-' + variant` never reaches the stylesheet.
-- Use token classes (`bg-primary`, `rounded-card`), never raw colours.
-- Every public component is exported from `public-api.ts`.
-- `theme.css` reaches `dist/ui/theme.css` through the `assets` entry in
-  `angular.json`, and is reachable as `harvest-ui/theme.css` through the
-  `exports` map in `projects/ui/package.json`. Both are needed.
+- `@angular/core`, `@angular/common` en `tailwindcss` blijven in
+  `peerDependencies`. Zet ze in `dependencies` en een consumer laadt twee kopieën
+  van Angular (`NG0203`).
+- Schrijf Tailwind-klassen voluit. Tailwind ziet geen klasse die pas tijdens het
+  draaien ontstaat, dus `'bg-' + variant` haalt de stylesheet nooit.
+- Gebruik tokenklassen (`bg-primary`, `rounded-card`), nooit kale kleuren.
+- Elke publieke component wordt geëxporteerd uit `public-api.ts`.
+- `theme.css` bereikt `dist/ui/theme.css` via de `assets`-regel in
+  `angular.json`, en is bereikbaar als `harvest-ui/theme.css` via de
+  `exports`-map in `projects/ui/package.json`. Allebei zijn nodig.
 
-## The dark theme
+## Het donkere thema
 
-`theme.css` carries a second set of values for the same token names under
-`.dark`. Put the class on the root element and everything follows:
+`theme.css` draagt een tweede set waarden voor dezelfde tokennamen onder
+`.dark`. Zet de klasse op het rootelement en de rest volgt:
 
 ```ts
 document.documentElement.classList.toggle('dark', wantsDark);
 ```
 
-No component takes a theme input and none needs changing, because every one of
-them styles itself with `bg-muted` and friends rather than a colour. A raw
-colour that slipped past review is exactly what stays light, which makes the
-switch a cheap audit as well as a feature.
+Geen enkele component neemt een thema-input en geen enkele hoeft te veranderen,
+omdat ze zich allemaal opmaken met `bg-muted` en soortgenoten in plaats van met
+een kleur. Een kale kleur die langs de review glipte is precies wat licht blijft,
+waardoor de schakelaar net zo goed een goedkope controle is als een functie.
 
-The `dark:` variant is rebound to the class rather than to
-`prefers-color-scheme`, so `dark:` utilities in a consumer follow the same
-switch. Components should not need it.
+De `dark:`-variant hangt aan de klasse en niet aan `prefers-color-scheme`, dus
+`dark:`-utilities bij een consumer volgen dezelfde schakelaar. Componenten
+zouden hem niet nodig moeten hebben.
 
-## Publishing
+## Klassen van een component overschrijven
 
-Not set up. The website installs the library from `dist/ui` over the filesystem.
-
-## Overriding a component's classes
-
-Every component takes a `class` like any element, and a utility that clashes
-with one of its own wins:
+Elke component neemt een `class` zoals elk element, en een utility die botst met
+een eigen klasse wint:
 
 ```html
 <button hvButton class="bg-amber-300">Eigen kleur</button>
 ```
 
-`bg-primary` is never emitted, so nothing is decided by specificity or by the
-order Tailwind happens to write its rules in. Non-conflicting classes (`mt-4`)
-are simply kept.
+`bg-primary` wordt dan nooit uitgeschreven, dus niets hangt af van specificiteit
+of van de volgorde waarin Tailwind zijn regels toevallig neerzet. Klassen die
+niet botsen (`mt-4`) blijven gewoon staan.
 
-Five of the six style their own host element, so the class lands there and
-merges there. `Card` styles an inner `<article>`, and that costs something
-worth knowing: a bound `[class]` reaches only the article, while a static
-`class="p-8"` is kept on the `hv-card` host _as well_, because Angular leaves
-the literal attribute in place and hands it to the input. Spacing written that
-way is applied twice, once outside the border and once inside. Bind it, or put
-layout on a wrapper.
+Vijf van de zes maken hun eigen hostelement op, dus daar landt de klasse en daar
+wordt hij samengevoegd. `Card` maakt een binnenste `<article>` op, en dat kost
+iets dat de moeite van het weten waard is: een gebonden `[class]` komt alleen bij
+de article, terwijl een statische `class="p-8"` _ook_ op de `hv-card`-host blijft
+staan, omdat Angular het letterlijke attribuut laat staan én aan de input geeft.
+Ruimte die je zo schrijft wordt twee keer toegepast, één keer buiten de rand en
+één keer erbinnen. Bind hem, of zet layout op een wrapper.
 
-This runs through `tailwind-variants`, which merges on its own for standard
-scales. Our radius scale is named rather than numeric, so `rounded-button` and
-`rounded-card` are declared in `projects/ui/src/lib/tvConfig.ts`. **Add a token
-to a group tailwind-merge already knows and you have to add it there too**, or
-overrides of that utility silently stop working.
+Dit loopt via `tailwind-variants`, dat voor standaardschalen zelf samenvoegt.
+Onze radiusschaal heeft namen in plaats van cijfers, dus `rounded-button` en
+`rounded-card` staan in `projects/ui/src/lib/tvConfig.ts`. **Voeg je een token
+toe aan een groep die tailwind-merge al kent, dan moet het daar ook bij**, anders
+werken overrides van die utility stilletjes niet meer.
 
-## Known sharp edge
+## Bekende valkuil
 
-When a consumer runs `ng serve` against a `file:` link to `dist/ui`, start this
-watch **first**. Starting it under a running `ng serve` rewrites `dist/ui`
-beneath the consumer and leaves it stuck on `NG1010: Unknown reference` until a
-file on the consumer side is saved. See `harvest-site/README.md`.
+Draait een consumer `ng serve` tegen een `file:`-link naar `dist/ui`, start deze
+watch dan **eerst**. Start je hem onder een draaiende `ng serve`, dan schrijft
+hij `dist/ui` onder de consumer vandaan en blijft die hangen op
+`NG1010: Unknown reference` tot er aan de kant van de consumer een bestand wordt
+opgeslagen. Zie `harvest-site/README.md`.
