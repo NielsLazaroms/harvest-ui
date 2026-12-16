@@ -3,10 +3,6 @@
 Een kleine Angular-componentenbibliotheek, opgemaakt met design tokens van
 Tailwind v4.
 
-Ze levert **geen gecompileerde CSS**. Ze levert componenten en één bestand met
-tokens, en de app die haar gebruikt draait Tailwind zelf. Verander een token en
-elke component volgt, zonder release.
-
 ## Installeren
 
 ```bash
