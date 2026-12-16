@@ -23,9 +23,10 @@ concurrency:
 
 jobs:
   release:
-    # The guard. Only this account can release, whoever else can reach the
-    # Actions tab.
-    if: github.actor == 'NielsLazaroms'
+    # The two locks. Only this account can release, whoever else can reach the
+    # Actions tab. And only from main, because the push targets main: from
+    # branch storybook it would fast-forward and put Storybook back.
+    if: github.actor == 'NielsLazaroms' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
