@@ -14,7 +14,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@harvest/ui": ["./dist/ui"]
+      "harvest-ui": ["./dist/ui"]
     }
   },
   "angularCompilerOptions": {

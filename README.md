@@ -1,6 +1,6 @@
 # harvest-ui
 
-The Harvest component library: `@harvest/ui`, an Angular library styled with
+The Harvest component library: `harvest-ui`, an Angular library styled with
 Tailwind v4 and documented in Storybook.
 
 The library ships **no compiled CSS**. It ships components and one file of
@@ -39,7 +39,7 @@ unhandled error, so read the exit code, not the summary.
 - Use token classes (`bg-primary`, `rounded-card`), never raw colours.
 - Every public component is exported from `public-api.ts`.
 - `theme.css` reaches `dist/ui/theme.css` through the `assets` entry in
-  `angular.json`, and is reachable as `@harvest/ui/theme.css` through the
+  `angular.json`, and is reachable as `harvest-ui/theme.css` through the
   `exports` map in `projects/ui/package.json`. Both are needed.
 
 ## The dark theme

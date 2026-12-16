@@ -1,0 +1,92 @@
+name: Release harvest-ui to npm
+
+# Manual only. A workshop library does not need a release on every push, and a
+# deliberate click is itself part of the guard.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Which part of the version to raise'
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+
+permissions:
+  contents: write # pushes the version bump and the tag
+  id-token: write # npm OIDC trusted publishing
+
+# Never two releases at once, and never cancel one that is running: both would
+# risk two runs claiming the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # The guard. Only this account can release, whoever else can reach the
+    # Actions tab.
+    if: github.actor == 'NielsLazaroms'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24' # npm 11, needed for trusted publishing
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      # The step fails on a non-zero exit even when the summary reads green,
+      # which is the case this suite can hit.
+      - name: Test
+        run: npm test
+
+      - name: Raise the version
+        working-directory: projects/ui
+        run: |
+          npm version ${{ inputs.bump }} --no-git-tag-version
+          NEW_VERSION=$(node -p "require('./package.json').version")
+          echo "NEW_VERSION=$NEW_VERSION" >> $GITHUB_ENV
+
+      # After the bump, so the version is inside the bundle, and before the tag,
+      # so a failing build never leaves a tag behind.
+      - name: Build
+        run: npx ng build ui
+
+      - name: Check npm can do trusted publishing
+        run: |
+          NPM_VERSION=$(npm --version)
+          echo "npm $NPM_VERSION"
+          if [ "$(printf '%s\n' 11.5.1 "$NPM_VERSION" | sort -V | head -n1)" != "11.5.1" ]; then
+            echo "::error::npm $NPM_VERSION is too old for trusted publishing, need 11.5.1 or newer"
+            exit 1
+          fi
+
+      # Catches a broken package before anything is written to git or to npm.
+      - name: Publish dry run
+        working-directory: dist/ui
+        run: npm publish --dry-run --access public
+
+      - name: Commit the bump and tag it
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add projects/ui/package.json
+          git commit -m "Release harvest-ui v${NEW_VERSION}"
+          git tag "v${NEW_VERSION}"
+          # Atomic: the branch and the tag land together or neither does.
+          git push --atomic origin HEAD:main "refs/tags/v${NEW_VERSION}"
+
+      # Last, so a version only reaches npm once it is on main.
+      - name: Publish
+        working-directory: dist/ui
+        run: npm publish --access public
