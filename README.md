@@ -1,7 +1,7 @@
 # harvest-ui
 
 De Harvest-componentenbibliotheek: `harvest-ui`, een Angular-bibliotheek
-opgemaakt met Tailwind v4 en gedocumenteerd in Storybook.
+opgemaakt met Tailwind v4.
 
 De bibliotheek levert **geen gecompileerde CSS**. Ze levert componenten en één
 bestand met design tokens (`projects/ui/src/theme.css`). Elk project dat de
@@ -10,18 +10,16 @@ token veranderen hertekent elke consumer.
 
 ## Indeling
 
-| Pad                             | Wat het is                                                         |
-| ------------------------------- | ------------------------------------------------------------------ |
-| `projects/ui/src/theme.css`     | De design tokens, licht en donker. De bron van waarheid.           |
-| `projects/ui/src/lib/`          | De componenten en hun stories. Zes, op een rij in `public-api.ts`. |
-| `projects/ui/src/public-api.ts` | Het publieke oppervlak van het pakket.                             |
-| `projects/ui/.storybook/`       | Storybook-config. `tailwind.css` haalt Tailwind en de tokens op.   |
+| Pad                             | Wat het is                                               |
+| ------------------------------- | -------------------------------------------------------- |
+| `projects/ui/src/theme.css`     | De design tokens, licht en donker. De bron van waarheid. |
+| `projects/ui/src/lib/`          | De componenten. Zes, op een rij in `public-api.ts`.      |
+| `projects/ui/src/public-api.ts` | Het publieke oppervlak van het pakket.                   |
+| `projects/ui/.storybook/`       | Storybook-config, alleen op branch `storybook`.          |
 
 ## Commando's
 
 ```bash
-npm run storybook        # Storybook op :6006
-npm run build-storybook  # statische build in storybook-static/
 npm test                 # vitest, één specbestand per component
 npx ng build ui          # bouwt dist/ui, een installeerbaar pakket
 npx ng build ui --watch --configuration development
@@ -30,6 +28,41 @@ npx ng build ui --watch --configuration development
 `ng test` kan elke test als geslaagd melden en toch met een exitcode anders dan
 nul eindigen, bij een fout die niemand opvangt. Lees de exitcode, niet de
 samenvatting.
+
+## Storybook
+
+De config en de stories staan niet op `main`, maar op branch `storybook`. De
+devDependencies staan op allebei, met opzet: zo zijn `package.json` en de
+lockfile gelijk, en kost heen en weer schakelen geen installatie.
+
+Sta je op `main`, haal Storybook dan hierheen:
+
+```bash
+npm run add-storybook
+```
+
+Dat haalt `origin/storybook` op en merget die in de branch waar je staat.
+Installeren doet het alleen als de merge echt aan de dependencies komt, en
+pushen doet het nooit, want op `origin/main` hoort Storybook niet.
+Terugdraaien:
+
+```bash
+git reset --hard ORIG_HEAD
+```
+
+Zodra Storybook er is, hier of op branch `storybook` zelf:
+
+```bash
+npm run storybook        # Storybook op :6006
+npm run build-storybook  # statische build in storybook-static/
+```
+
+Andersom, als `main` iets nieuws heeft dat de stories moeten laten zien:
+
+```bash
+git switch storybook
+git merge main
+```
 
 ## Het donkere thema
 

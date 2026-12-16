@@ -29,6 +29,14 @@ function stop(message) {
   process.exit(1);
 }
 
+// What the dependencies look like right now, so we can tell afterwards whether
+// the merge touched them. Both branches normally carry the same ones.
+function depsState() {
+  return ['package.json', 'package-lock.json']
+    .map((file) => tryGit(['rev-parse', `HEAD:${file}`]).out)
+    .join(' ');
+}
+
 process.chdir(git(['rev-parse', '--show-toplevel']));
 
 const current = git(['rev-parse', '--abbrev-ref', 'HEAD']);
@@ -56,7 +64,10 @@ if (tryGit(['merge-base', '--is-ancestor', ref, 'HEAD']).ok) {
   process.exit(0);
 }
 
+const depsBefore = depsState();
+
 console.log(`Mergen van ${ref} in ${current}...`);
+let regenerated = false;
 if (!tryGit(['merge', '--no-ff', '--no-edit', ref]).ok) {
   const conflicts = git(['diff', '--name-only', '--diff-filter=U']).split('\n').filter(Boolean);
 
@@ -65,6 +76,7 @@ if (!tryGit(['merge', '--no-ff', '--no-edit', ref]).ok) {
     npm('install --package-lock-only');
     git(['add', 'package-lock.json']);
     git(['commit', '--no-edit']);
+    regenerated = true;
   } else {
     tryGit(['merge', '--abort']);
     stop(
@@ -74,7 +86,13 @@ if (!tryGit(['merge', '--no-ff', '--no-edit', ref]).ok) {
   }
 }
 
-npm('install');
+const installed = regenerated || depsState() !== depsBefore;
+if (installed) {
+  console.log('De merge kwam aan de dependencies, dus even installeren.');
+  npm('install');
+} else {
+  console.log('Dezelfde dependencies als hiervoor, installeren hoeft niet.');
+}
 
 console.log(`
 Storybook staat nu in ${current}.
@@ -82,6 +100,5 @@ Storybook staat nu in ${current}.
   npm run storybook        Storybook op :6006
 
 Terugdraaien:
-  git reset --hard ORIG_HEAD
-  npm install
+  git reset --hard ORIG_HEAD${installed ? '\n  npm install' : ''}
 `);
