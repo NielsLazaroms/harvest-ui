@@ -1,3 +1,8 @@
+# One line ending everywhere. Prettier writes LF, so git hands out LF too:
+# otherwise a run of prettier leaves files that git calls modified with nothing
+# in them, and the merge script refuses to run on a tree like that.
+* text=auto eol=lf
+
 # The export list grows at the bottom on every branch, so a merge would conflict
 # there every time. union keeps both sides' lines instead of asking.
 projects/ui/src/public-api.ts merge=union
