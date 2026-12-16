@@ -32,6 +32,7 @@ export const Circle: Story = { args: { shape: 'circle' } };
 
 /** Size a line with your own `w-*`: a paragraph reads better with a ragged last line. */
 export const Paragraph: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex max-w-sm flex-col gap-2">
@@ -46,6 +47,7 @@ export const Paragraph: Story = {
 
 /** What it is for: the shape of a card that has not arrived yet. */
 export const CardPlaceholder: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex max-w-sm flex-col gap-3 rounded-card border border-border bg-surface p-5">

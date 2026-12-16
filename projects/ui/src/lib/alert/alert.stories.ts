@@ -113,6 +113,7 @@ export const Danger: Story = {
 export const WithoutHeading: Story = { args: { heading: '' } };
 
 export const WithAction: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="max-w-md">
@@ -149,6 +150,7 @@ export const Countdown: Story = {
 };
 
 export const AllTones: Story = {
+  parameters: { controls: { disable: true } },
   render: () => ({
     template: `
       <div class="flex max-w-md flex-col gap-3">
