@@ -90,8 +90,9 @@ if (tryGit(['merge-base', '--is-ancestor', ref, 'HEAD']).ok) {
 const depsBefore = depsState();
 
 console.log(`Mergen van ${ref} in ${current}...`);
+const merge = tryGit(['merge', '--no-ff', '--no-edit', ref]);
 let regenerated = false;
-if (!tryGit(['merge', '--no-ff', '--no-edit', ref]).ok) {
+if (!merge.ok) {
   const conflicts = git(['diff', '--name-only', '--diff-filter=U']).split('\n').filter(Boolean);
 
   if (conflicts.length === 1 && conflicts[0] === 'package-lock.json') {
@@ -100,6 +101,10 @@ if (!tryGit(['merge', '--no-ff', '--no-edit', ref]).ok) {
     git(['add', 'package-lock.json']);
     git(['commit', '--no-edit']);
     regenerated = true;
+  } else if (conflicts.length === 0) {
+    // Git said no before it started, so there is nothing to abort. Its own
+    // message names what is in the way, usually an untracked file.
+    stop(`${merge.out}\n\nDe merge is niet begonnen, er is dus niets veranderd.`);
   } else {
     tryGit(['merge', '--abort']);
     stop(

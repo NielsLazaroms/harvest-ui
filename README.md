@@ -58,8 +58,8 @@ merge echt aan de dependencies komt, en pushen doet het nooit, want op
 git reset --hard ORIG_HEAD
 ```
 
-Elke branch zet zijn eigen regel onderaan `public-api.ts`, en dat is precies waar
-een merge zou botsen. `.gitattributes` zet daar `merge=union` op, dus git houdt
+Je eigen component en de slider zetten allebei een regel onderaan
+`public-api.ts`, en dat is precies waar een merge zou botsen. `.gitattributes` zet daar `merge=union` op, dus git houdt
 allebei de regels en vraagt niets.
 
 Zodra Storybook er is, hier of op branch `storybook` zelf:
