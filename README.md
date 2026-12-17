@@ -89,6 +89,11 @@ Publiceren gebeurt alleen vanaf `main`: de workflow weigert op elke andere
 branch. Wat er mee moet, mergt dus eerst naar `main`. De stories gaan nooit mee
 het pakket in, want `tsconfig.lib.json` sluit `*.stories.ts` uit.
 
+De workflow bumpt het versienummer zelf en vraagt bij het starten welk deel
+omhoog gaat. Zet de eerstvolgende op `major`, dan wordt het 1.0.0. Dat is geen
+cosmetiek: onder 1.0 doet een `^`-bereik bij een consument alsof het een `~` is,
+dus `^0.2.0` pakt 0.3.0 niet op en `^1.0.0` pakt 1.1.0 wel.
+
 ## Het donkere thema
 
 `theme.css` draagt een tweede set waarden voor dezelfde tokennamen onder
