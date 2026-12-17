@@ -34,11 +34,34 @@ export default meta;
 
 type Story = StoryObj<ButtonStoryArgs>;
 
-export const Primary: Story = {};
+export const Primary: Story = {
+  play: async ({ canvasElement }) => {
+    const knop = within(canvasElement).getByRole('button', { name: 'Harvest now' });
 
-export const Secondary: Story = { args: { variant: 'secondary' } };
+    await expect(knop.tagName).toBe('BUTTON');
+    await expect(knop.className).toContain('bg-primary');
+  },
+};
 
-export const Ghost: Story = { args: { variant: 'ghost' } };
+export const Secondary: Story = {
+  args: { variant: 'secondary' },
+  play: async ({ canvasElement }) => {
+    const knop = within(canvasElement).getByRole('button', { name: 'Harvest now' });
+
+    await expect(knop.className).toContain('bg-muted');
+    await expect(knop.className).not.toContain('bg-primary');
+  },
+};
+
+export const Ghost: Story = {
+  args: { variant: 'ghost' },
+  play: async ({ canvasElement }) => {
+    const knop = within(canvasElement).getByRole('button', { name: 'Harvest now' });
+
+    await expect(knop.className).toContain('bg-transparent');
+    await expect(knop.className).not.toContain('bg-primary');
+  },
+};
 
 /** The component only styles a native button, so the click reaches the handler untouched. */
 export const ClickIsForwarded: Story = {
@@ -79,6 +102,18 @@ export const Sizes: Story = {
         <button hvButton [data]="{ size: 'xl' }">Extra large</button>
       </div>`,
   }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    for (const [naam, hoogte] of [
+      ['Small', 'h-8'],
+      ['Medium', 'h-10'],
+      ['Large', 'h-12'],
+      ['Extra large', 'h-14'],
+    ]) {
+      await expect(canvas.getByRole('button', { name: naam }).className).toContain(hoogte);
+    }
+  },
 };
 
 /**
@@ -92,6 +127,12 @@ export const LinkWearingTheButtonClasses: Story = {
     props: { linkClass: buttonVariants({ variant: 'secondary' }) },
     template: `<a [class]="linkClass" href="#">A link, wearing the button's classes</a>`,
   }),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole('link');
+
+    await expect(link.tagName).toBe('A');
+    await expect(link.className).toContain('bg-muted');
+  },
 };
 
 export const WithYourOwnClasses: Story = {
@@ -104,4 +145,15 @@ export const WithYourOwnClasses: Story = {
         <button hvButton class="bg-amber-300 text-surface-foreground">Eigen kleur</button>
       </div>`,
   }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    const radius = canvas.getByRole('button', { name: 'Eigen radius' });
+    await expect(radius.className).toContain('rounded-none');
+    await expect(radius.className).not.toContain('rounded-button');
+
+    const kleur = canvas.getByRole('button', { name: 'Eigen kleur' });
+    await expect(kleur.className).toContain('bg-amber-300');
+    await expect(kleur.className).not.toContain('bg-primary');
+  },
 };
