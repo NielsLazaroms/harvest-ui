@@ -67,6 +67,15 @@ Zodra Storybook er is, hier of op een van de twee branches zelf:
 ```bash
 npm run storybook        # Storybook op :6006
 npm run build-storybook  # statische build in storybook-static/
+npm run test-storybook   # draait elke story als test
+```
+
+Dat laatste is de Vitest-addon: hij rendert elke story in een echte Chromium
+en laat hem vallen zodra er iets gooit. Dat draait los van `npm test`, die in
+jsdom de specbestanden doet. Eerste keer kost het een browser van Playwright:
+
+```bash
+npx playwright install chromium
 ```
 
 Andersom, als `main` iets nieuws heeft dat een zijbranch moet volgen:
