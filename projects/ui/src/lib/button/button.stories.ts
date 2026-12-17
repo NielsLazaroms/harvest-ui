@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { Button } from './button';
 import { buttonVariants, type ButtonVariants } from './buttonVariants';
 
@@ -7,6 +8,7 @@ type ButtonStoryArgs = {
   size: NonNullable<ButtonVariants['size']>;
   disabled: boolean;
   class: string;
+  onClick: () => void;
 };
 
 const meta: Meta<ButtonStoryArgs> = {
@@ -19,11 +21,13 @@ const meta: Meta<ButtonStoryArgs> = {
     disabled: { control: 'boolean' },
     // The story builds this object from the three above, so a control would do nothing.
     data: { control: false },
+    // Not an input of the component: a spy, so a play function can check the click.
+    onClick: { table: { disable: true } },
   },
-  args: { variant: 'primary', size: 'md', disabled: false, class: '' },
-  render: ({ variant, size, disabled, class: cssClass }) => ({
-    props: { data: { variant, size, disabled }, cssClass },
-    template: `<button hvButton [data]="data" [class]="cssClass">Harvest now</button>`,
+  args: { variant: 'primary', size: 'md', disabled: false, class: '', onClick: fn() },
+  render: ({ variant, size, disabled, class: cssClass, onClick }) => ({
+    props: { data: { variant, size, disabled }, cssClass, onClick },
+    template: `<button hvButton [data]="data" [class]="cssClass" (click)="onClick()">Harvest now</button>`,
   }),
 };
 export default meta;
@@ -36,7 +40,33 @@ export const Secondary: Story = { args: { variant: 'secondary' } };
 
 export const Ghost: Story = { args: { variant: 'ghost' } };
 
-export const Disabled: Story = { args: { disabled: true } };
+/** The component only styles a native button, so the click reaches the handler untouched. */
+export const ClickIsForwarded: Story = {
+  play: async ({ args, canvasElement }) => {
+    const knop = within(canvasElement).getByRole('button', { name: 'Harvest now' });
+
+    await userEvent.click(knop);
+
+    await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+};
+
+/** `disabled` sets the native attribute, so the browser swallows the click before it lands. */
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ args, canvasElement }) => {
+    const knop = within(canvasElement).getByRole('button', { name: 'Harvest now' });
+
+    await expect(knop).toBeDisabled();
+
+    // userEvent refuses to click through `pointer-events: none`, so turn that guard off:
+    // the point here is that the click still never reaches the handler.
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+    await user.click(knop);
+
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
 
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
