@@ -7,6 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "storybook": "ng run ui:storybook",
+    "build-storybook": "ng run ui:build-storybook",
+    "test-storybook": "vitest --run --config projects/ui/vitest.config.ts",
     "add-storybook": "node scripts/merge-branch.mjs storybook",
     "add-release": "node scripts/merge-branch.mjs release"
   },
